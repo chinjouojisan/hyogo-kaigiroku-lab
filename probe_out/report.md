@@ -1,5 +1,5 @@
 # 兵庫県議会 会議録検索システム 調査レポート
-実行: 2026-12-09 16:31 UTC / 本文は保存していません
+実行: 2026-12-09 22:14 UTC / 本文は保存していません
 
 ## 1. robots.txt
 ERROR HTTP Error 404: Not Found: https://www.kensakusystem.jp/robots.txt
@@ -16,48 +16,68 @@ ERROR HTTP Error 404: Not Found: https://www.kensakusystem.jp/robots.txt
 
 ## 3. 年・会議・会議日の一覧
 - 会議録の閲覧(GET): {'url': 'https://www.kensakusystem.jp/hyogopref/cgi-bin3/See.exe?Code=rpo2cq1zucjm5gwgk4', 'status': 200, 'final_url': 'https://www.kensakusystem.jp/hyogopref/cgi-bin3/See.exe?Code=rpo2cq1zucjm5gwgk4', 'content_type': 'text/html; charset=shift-jis', 'encoding': 'cp932', 'bytes': 17368}
-- タブ(開く先): ['令和 8年', '令和元年', '平成25年', '平成18年', '平成11年', '平成 4年']
-- この画面に出ている会議・委員会(15件): ['令和 8年  2月第374回定例会', '令和 8年  6月第375回定例会', '令和 8年  9月第376回定例会・速報版', '令和 8年 令和 8年度予算特別委員会', '令和 8年 総務常任委員会', '令和 8年 産業労働常任委員会', '令和 8年 農政環境常任委員会', '令和 8年 建設常任委員会', '令和 8年 文教常任委員会', '令和 8年 警察常任委員会', '令和 8年 健康福祉常任委員会', '令和 8年 議会運営委員会', '令和 8年 議員定数等調査特別委員会', '令和 8年 議会改革検証委員会', '令和 8年 新議会棟整備協議会']
-- この画面に出ている書類へのリンク 25件。種類(fileNameの末尾の文字): {'KETS': 1, 'SEIG': 10, 'IKEN': 14}
-- タブ「令和 8年」を開く: 会議・委員会 15件 / 書類リンク 25件 / 出てくる年の表記: ['令和 8年']
-  - 会議・委員会(最大40): ['令和 8年  2月第374回定例会', '令和 8年  6月第375回定例会', '令和 8年  9月第376回定例会・速報版', '令和 8年 令和 8年度予算特別委員会', '令和 8年 総務常任委員会', '令和 8年 産業労働常任委員会', '令和 8年 農政環境常任委員会', '令和 8年 建設常任委員会', '令和 8年 文教常任委員会', '令和 8年 警察常任委員会', '令和 8年 健康福祉常任委員会', '令和 8年 議会運営委員会', '令和 8年 議員定数等調査特別委員会', '令和 8年 議会改革検証委員会', '令和 8年 新議会棟整備協議会']
-- タブ「令和元年」を開く: 会議・委員会 14件 / 書類リンク 45件 / 出てくる年の表記: ['令和元年', '平成30年']
-  - 会議・委員会(最大40): ['令和元年  6月第344回定例会', '令和元年  9月第345回定例会', '令和元年 12月第346回定例会', '令和元年 平成30年度決算特別委員会', '令和元年 総務常任委員会', '令和元年 産業労働常任委員会', '令和元年 農政環境常任委員会', '令和元年 建設常任委員会', '令和元年 文教常任委員会', '令和元年 警察常任委員会', '令和元年 健康福祉常任委員会', '令和元年 議会運営委員会', '令和元年 新議会世話人会', '令和元年 県庁舎等再整備協議会']
+- グループのタブ(開く先): ['令和 8年', '令和元年', '平成25年', '平成18年', '平成11年', '平成 4年']
+- タブ「令和 8年」: 年の表記(7): ['令和 8年', '令和 7年', '令和 6年', '令和 5年', '令和 4年', '令和 3年', '令和 2年'] / 会議・委員会 15件 / 書類リンク 25件
+- タブ「令和元年」: 年の表記(7): ['令和元年', '平成31年', '平成30年', '平成29年', '平成28年', '平成27年', '平成26年'] / 会議・委員会 14件 / 書類リンク 45件
+- タブ「平成25年」: 年の表記(7): ['平成25年', '平成24年', '平成23年', '平成22年', '平成21年', '平成20年', '平成19年'] / 会議・委員会 17件 / 書類リンク 100件
+- タブ「平成18年」: 年の表記(7): ['平成18年', '平成17年', '平成16年', '平成15年', '平成14年', '平成13年', '平成12年'] / 会議・委員会 17件 / 書類リンク 66件
+- タブ「平成11年」: 年の表記(7): ['平成11年', '平成10年', '平成 9年', '平成 8年', '平成 7年', '平成 6年', '平成 5年'] / 会議・委員会 6件 / 書類リンク 107件
+- タブ「平成 4年」: 年の表記(7): ['平成 4年', '平成 3年', '平成 2年', '平成元年', '昭和63年', '昭和62年', '昭和61年'] / 会議・委員会 6件 / 書類リンク 70件
+- 年の一覧(42年分): ['令和 8年', '令和 7年', '令和 6年', '令和 5年', '令和 4年', '令和 3年', '令和 2年', '令和元年', '平成31年', '平成30年', '平成29年', '平成28年', '平成27年', '平成26年', '平成25年', '平成24年', '平成23年', '平成22年', '平成21年', '平成20年', '平成19年', '平成18年', '平成17年', '平成16年', '平成15年', '平成14年', '平成13年', '平成12年', '平成11年', '平成10年', '平成 9年', '平成 8年', '平成 7年', '平成 6年', '平成 5年', '平成 4年', '平成 3年', '平成 2年', '平成元年', '昭和63年', '昭和62年', '昭和61年']
 
-### 会議ごとの会議日
-- 調べる会議: [('honkaigi', '令和 8年  2月第374回定例会'), ('iinkai', '令和 8年 総務常任委員会'), ('unei', '令和 8年 議会運営委員会')]
-- 令和 8年  2月第374回定例会 -> 会議日・書類 25件: [('R08020006KETS.html', '令和 8年 2月決議案第6号'), ('R08020058SEIG.html', '令和 8年 2月請願第58号'), ('R08020059SEIG.html', '令和 8年 2月請願第59号'), ('R08020060SEIG.html', '令和 8年 2月請願第60号'), ('R08020061SEIG.html', '令和 8年 2月請願第61号'), ('R08020062SEIG.html', '令和 8年 2月請願第62号'), ('R08020063SEIG.html', '令和 8年 2月請願第63号'), ('R08060064SEIG.html', '令和 8年 6月請願第64号'), ('R08060066SEIG.html', '令和 8年 6月請願第66号'), ('R08060067SEIG.html', '令和 8年 6月請願第67号')]
-- 令和 8年 総務常任委員会 -> 会議日・書類 25件: [('R08020006KETS.html', '令和 8年 2月決議案第6号'), ('R08020058SEIG.html', '令和 8年 2月請願第58号'), ('R08020059SEIG.html', '令和 8年 2月請願第59号'), ('R08020060SEIG.html', '令和 8年 2月請願第60号'), ('R08020061SEIG.html', '令和 8年 2月請願第61号'), ('R08020062SEIG.html', '令和 8年 2月請願第62号'), ('R08020063SEIG.html', '令和 8年 2月請願第63号'), ('R08060064SEIG.html', '令和 8年 6月請願第64号'), ('R08060066SEIG.html', '令和 8年 6月請願第66号'), ('R08060067SEIG.html', '令和 8年 6月請願第67号')]
-- 令和 8年 議会運営委員会 -> 会議日・書類 25件: [('R08020006KETS.html', '令和 8年 2月決議案第6号'), ('R08020058SEIG.html', '令和 8年 2月請願第58号'), ('R08020059SEIG.html', '令和 8年 2月請願第59号'), ('R08020060SEIG.html', '令和 8年 2月請願第60号'), ('R08020061SEIG.html', '令和 8年 2月請願第61号'), ('R08020062SEIG.html', '令和 8年 2月請願第62号'), ('R08020063SEIG.html', '令和 8年 2月請願第63号'), ('R08060064SEIG.html', '令和 8年 6月請願第64号'), ('R08060066SEIG.html', '令和 8年 6月請願第66号'), ('R08060067SEIG.html', '令和 8年 6月請願第67号')]
+### 「令和 7年」の全会議・委員会と会議日の数
+- 会議・委員会 17件 / 書類リンク 56件 (種類: {'KETS': 2, 'SEIG': 22, 'IKEN': 32})
+- 令和 7年  2月第370回定例会 -> 会議日 10日 (fileNameの末尾: ['A']) 例: ['R070218A', 'R070221A', 'R070225A']
+- 令和 7年  6月第371回定例会 -> 会議日 4日 (fileNameの末尾: ['A']) 例: ['R070603A', 'R070606A', 'R070609A']
+- 令和 7年  9月第372回定例会 -> 会議日 7日 (fileNameの末尾: ['A']) 例: ['R070918A', 'R070924A', 'R070925A']
+- 令和 7年 12月第373回定例会 -> 会議日 5日 (fileNameの末尾: ['A']) 例: ['R071202A', 'R071205A', 'R071208A']
+- 令和 7年 令和 7年度予算特別委員会 -> 会議日 10日 (fileNameの末尾: ['B']) 例: ['R070303B', 'R070304B', 'R070306B']
+- 令和 7年 令和 6年度決算特別委員会 -> 会議日 11日 (fileNameの末尾: ['B02']) 例: ['R070929B02', 'R070930B02', 'R071003B02']
+- 令和 7年 総務常任委員会 -> 会議日 19日 (fileNameの末尾: ['B03']) 例: ['R070116B03', 'R070217B03', 'R070304B03']
+- 令和 7年 産業労働常任委員会 -> 会議日 18日 (fileNameの末尾: ['B05']) 例: ['R070116B05', 'R070214B05', 'R070304B05']
+- 令和 7年 農政環境常任委員会 -> 会議日 18日 (fileNameの末尾: ['B21']) 例: ['R070116B21', 'R070214B21', 'R070304B21']
+- 令和 7年 建設常任委員会 -> 会議日 18日 (fileNameの末尾: ['B07']) 例: ['R070116B07', 'R070214B07', 'R070304B07']
+- 令和 7年 文教常任委員会 -> 会議日 18日 (fileNameの末尾: ['B08']) 例: ['R070116B08', 'R070214B08', 'R070304B08']
+- 令和 7年 警察常任委員会 -> 会議日 16日 (fileNameの末尾: ['B09']) 例: ['R070120B09', 'R070214B09', 'R070304B09']
+- 令和 7年 健康福祉常任委員会 -> 会議日 18日 (fileNameの末尾: ['B20']) 例: ['R070116B20', 'R070214B20', 'R070304B20']
+- 令和 7年 議会運営委員会 -> 会議日 31日 (fileNameの末尾: ['B12', '_2B12']) 例: ['R070115B12', 'R070210B12', 'R070218B12']
+- 令和 7年 議員定数等調査特別委員会 -> 会議日 3日 (fileNameの末尾: ['B11']) 例: ['R070612B11', 'R070818B11', 'R071117B11']
+- 令和 7年 県政改革調査特別委員会 -> 会議日 2日 (fileNameの末尾: ['B30']) 例: ['R070114B30', 'R070127B30']
+- 令和 7年 文書問題調査特別委員会 -> 会議日 3日 (fileNameの末尾: ['B31']) 例: ['R070127B31', 'R070221B31', 'R070304B31']
+- この年の会議日の合計: 本会議 26日 / 委員会など 185日
 
 ## 4. 会議日の取得テスト
-- honkaigi のテスト: 会議日=('R08020006KETS.html', '令和 8年 2月決議案第6号')
 
-### 会議日の取得テスト: R08020006KETS.html (honkaigi)
-- ResultFrame: {'url': 'https://www.kensakusystem.jp/hyogopref/cgi-bin3/ResultFrame.exe?Code=rpo2cq1zucjm5gwgk4&fileName=R08020006KETS.html&startPos=0', 'status': 200, 'final_url': 'https://www.kensakusystem.jp/hyogopref/cgi-bin3/ResultFrame.exe?Code=rpo2cq1zucjm5gwgk4&fileName=R08020006KETS.html&startPos=0', 'content_type': 'text/html; charset=shift-jis', 'encoding': 'utf-8', 'bytes': 564}
-- フレームのURL: ['/hyogopref/cgi-bin3/r_Speakers.exe?rpo2cq1zucjm5gwgk4//0/0//10/1/1073741823:255/-1/1//0/0/0', '/hyogopref/cgi-bin3/r_TextFrame.exe?rpo2cq1zucjm5gwgk4/R08020006KETS.html/0/0//10/1/-1//0/0/0']
-- 発言者一覧: {'url': 'https://www.kensakusystem.jp/hyogopref/cgi-bin3/r_Speakers.exe?rpo2cq1zucjm5gwgk4//0/0//10/1/1073741823:255/-1/1//0/0/0', 'status': 200, 'final_url': 'https://www.kensakusystem.jp/hyogopref/cgi-bin3/r_Speakers.exe?rpo2cq1zucjm5gwgk4//0/0//10/1/1073741823:255/-1/1//0/0/0', 'content_type': 'text/html; charset=shift-jis', 'encoding': 'cp932', 'bytes': 19381}
+### 会議日の取得テスト: R070218A (honkaigi1)
+- ResultFrame: {'url': 'https://www.kensakusystem.jp/hyogopref/cgi-bin3/ResultFrame.exe?Code=rpo2cq1zucjm5gwgk4&fileName=R070218A&startPos=-1', 'status': 200, 'final_url': 'https://www.kensakusystem.jp/hyogopref/cgi-bin3/ResultFrame.exe?Code=rpo2cq1zucjm5gwgk4&fileName=R070218A&startPos=-1', 'content_type': 'text/html; charset=shift-jis', 'encoding': 'cp932', 'bytes': 601}
+- フレームのURL: ['/hyogopref/cgi-bin3/r_Speakers.exe?rpo2cq1zucjm5gwgk4/R070218A/-1/0//10/1/1073741823:255/5089/1//0/0/0', '/hyogopref/cgi-bin3/r_TextFrame.exe?rpo2cq1zucjm5gwgk4/R070218A/-1/0//10/1/5089//0/0/0']
+- 発言者一覧: {'url': 'https://www.kensakusystem.jp/hyogopref/cgi-bin3/r_Speakers.exe?rpo2cq1zucjm5gwgk4/R070218A/-1/0//10/1/1073741823:255/5089/1//0/0/0', 'status': 200, 'final_url': 'https://www.kensakusystem.jp/hyogopref/cgi-bin3/r_Speakers.exe?rpo2cq1zucjm5gwgk4/R070218A/-1/0//10/1/1073741823:255/5089/1//0/0/0', 'content_type': 'text/html; charset=shift-jis', 'encoding': 'cp932', 'bytes': 10465}
 - 発言位置(downloadPos)の数: 0
-- iinkai のテスト: 会議日=('R08020006KETS.html', '令和 8年 2月決議案第6号')
 
-### 会議日の取得テスト: R08020006KETS.html (iinkai)
-- ResultFrame: {'url': 'https://www.kensakusystem.jp/hyogopref/cgi-bin3/ResultFrame.exe?Code=rpo2cq1zucjm5gwgk4&fileName=R08020006KETS.html&startPos=0', 'status': 200, 'final_url': 'https://www.kensakusystem.jp/hyogopref/cgi-bin3/ResultFrame.exe?Code=rpo2cq1zucjm5gwgk4&fileName=R08020006KETS.html&startPos=0', 'content_type': 'text/html; charset=shift-jis', 'encoding': 'utf-8', 'bytes': 564}
-- フレームのURL: ['/hyogopref/cgi-bin3/r_Speakers.exe?rpo2cq1zucjm5gwgk4//0/0//10/1/1073741823:255/-1/1//0/0/0', '/hyogopref/cgi-bin3/r_TextFrame.exe?rpo2cq1zucjm5gwgk4/R08020006KETS.html/0/0//10/1/-1//0/0/0']
-- 発言者一覧: {'url': 'https://www.kensakusystem.jp/hyogopref/cgi-bin3/r_Speakers.exe?rpo2cq1zucjm5gwgk4//0/0//10/1/1073741823:255/-1/1//0/0/0', 'status': 200, 'final_url': 'https://www.kensakusystem.jp/hyogopref/cgi-bin3/r_Speakers.exe?rpo2cq1zucjm5gwgk4//0/0//10/1/1073741823:255/-1/1//0/0/0', 'content_type': 'text/html; charset=shift-jis', 'encoding': 'cp932', 'bytes': 19381}
+### 会議日の取得テスト: R070225A (honkaigi2)
+- ResultFrame: {'url': 'https://www.kensakusystem.jp/hyogopref/cgi-bin3/ResultFrame.exe?Code=rpo2cq1zucjm5gwgk4&fileName=R070225A&startPos=-1', 'status': 200, 'final_url': 'https://www.kensakusystem.jp/hyogopref/cgi-bin3/ResultFrame.exe?Code=rpo2cq1zucjm5gwgk4&fileName=R070225A&startPos=-1', 'content_type': 'text/html; charset=shift-jis', 'encoding': 'cp932', 'bytes': 601}
+- フレームのURL: ['/hyogopref/cgi-bin3/r_Speakers.exe?rpo2cq1zucjm5gwgk4/R070225A/-1/0//10/1/1073741823:255/5094/1//0/0/0', '/hyogopref/cgi-bin3/r_TextFrame.exe?rpo2cq1zucjm5gwgk4/R070225A/-1/0//10/1/5094//0/0/0']
+- 発言者一覧: {'url': 'https://www.kensakusystem.jp/hyogopref/cgi-bin3/r_Speakers.exe?rpo2cq1zucjm5gwgk4/R070225A/-1/0//10/1/1073741823:255/5094/1//0/0/0', 'status': 200, 'final_url': 'https://www.kensakusystem.jp/hyogopref/cgi-bin3/r_Speakers.exe?rpo2cq1zucjm5gwgk4/R070225A/-1/0//10/1/1073741823:255/5094/1//0/0/0', 'content_type': 'text/html; charset=shift-jis', 'encoding': 'cp932', 'bytes': 96900}
 - 発言位置(downloadPos)の数: 0
-- unei のテスト: 会議日=('R08020006KETS.html', '令和 8年 2月決議案第6号')
 
-### 会議日の取得テスト: R08020006KETS.html (unei)
-- ResultFrame: {'url': 'https://www.kensakusystem.jp/hyogopref/cgi-bin3/ResultFrame.exe?Code=rpo2cq1zucjm5gwgk4&fileName=R08020006KETS.html&startPos=0', 'status': 200, 'final_url': 'https://www.kensakusystem.jp/hyogopref/cgi-bin3/ResultFrame.exe?Code=rpo2cq1zucjm5gwgk4&fileName=R08020006KETS.html&startPos=0', 'content_type': 'text/html; charset=shift-jis', 'encoding': 'utf-8', 'bytes': 564}
-- フレームのURL: ['/hyogopref/cgi-bin3/r_Speakers.exe?rpo2cq1zucjm5gwgk4//0/0//10/1/1073741823:255/-1/1//0/0/0', '/hyogopref/cgi-bin3/r_TextFrame.exe?rpo2cq1zucjm5gwgk4/R08020006KETS.html/0/0//10/1/-1//0/0/0']
-- 発言者一覧: {'url': 'https://www.kensakusystem.jp/hyogopref/cgi-bin3/r_Speakers.exe?rpo2cq1zucjm5gwgk4//0/0//10/1/1073741823:255/-1/1//0/0/0', 'status': 200, 'final_url': 'https://www.kensakusystem.jp/hyogopref/cgi-bin3/r_Speakers.exe?rpo2cq1zucjm5gwgk4//0/0//10/1/1073741823:255/-1/1//0/0/0', 'content_type': 'text/html; charset=shift-jis', 'encoding': 'cp932', 'bytes': 19381}
+### 会議日の取得テスト: R070116B03 (iinkai)
+- ResultFrame: {'url': 'https://www.kensakusystem.jp/hyogopref/cgi-bin3/ResultFrame.exe?Code=rpo2cq1zucjm5gwgk4&fileName=R070116B03&startPos=-1', 'status': 200, 'final_url': 'https://www.kensakusystem.jp/hyogopref/cgi-bin3/ResultFrame.exe?Code=rpo2cq1zucjm5gwgk4&fileName=R070116B03&startPos=-1', 'content_type': 'text/html; charset=shift-jis', 'encoding': 'cp932', 'bytes': 599}
+- フレームのURL: ['/hyogopref/cgi-bin3/r_Speakers.exe?rpo2cq1zucjm5gwgk4/R070116B03/-1/0//10/1/1073741823:255/5072/1//0/0/0', '/hyogopref/cgi-bin3/r_TextFrame.exe?rpo2cq1zucjm5gwgk4/R070116B03/-1/0//10/1/5072//0/0/0']
+- 発言者一覧: {'url': 'https://www.kensakusystem.jp/hyogopref/cgi-bin3/r_Speakers.exe?rpo2cq1zucjm5gwgk4/R070116B03/-1/0//10/1/1073741823:255/5072/1//0/0/0', 'status': 200, 'final_url': 'https://www.kensakusystem.jp/hyogopref/cgi-bin3/r_Speakers.exe?rpo2cq1zucjm5gwgk4/R070116B03/-1/0//10/1/1073741823:255/5072/1//0/0/0', 'content_type': 'text/html; charset=shift-jis', 'encoding': 'cp932', 'bytes': 24986}
+- 発言位置(downloadPos)の数: 0
+
+### 会議日の取得テスト: R070115B12 (unei)
+- ResultFrame: {'url': 'https://www.kensakusystem.jp/hyogopref/cgi-bin3/ResultFrame.exe?Code=rpo2cq1zucjm5gwgk4&fileName=R070115B12&startPos=-1', 'status': 200, 'final_url': 'https://www.kensakusystem.jp/hyogopref/cgi-bin3/ResultFrame.exe?Code=rpo2cq1zucjm5gwgk4&fileName=R070115B12&startPos=-1', 'content_type': 'text/html; charset=shift-jis', 'encoding': 'cp932', 'bytes': 599}
+- フレームのURL: ['/hyogopref/cgi-bin3/r_Speakers.exe?rpo2cq1zucjm5gwgk4/R070115B12/-1/0//10/1/1073741823:255/5071/1//0/0/0', '/hyogopref/cgi-bin3/r_TextFrame.exe?rpo2cq1zucjm5gwgk4/R070115B12/-1/0//10/1/5071//0/0/0']
+- 発言者一覧: {'url': 'https://www.kensakusystem.jp/hyogopref/cgi-bin3/r_Speakers.exe?rpo2cq1zucjm5gwgk4/R070115B12/-1/0//10/1/1073741823:255/5071/1//0/0/0', 'status': 200, 'final_url': 'https://www.kensakusystem.jp/hyogopref/cgi-bin3/r_Speakers.exe?rpo2cq1zucjm5gwgk4/R070115B12/-1/0//10/1/1073741823:255/5071/1//0/0/0', 'content_type': 'text/html; charset=shift-jis', 'encoding': 'cp932', 'bytes': 9888}
 - 発言位置(downloadPos)の数: 0
 
 ### 書類(請願)の取得テスト: ('R08020058SEIG.html', '令和 8年 2月請願第58号')
 - {'url': 'https://www.kensakusystem.jp/hyogopref/cgi-bin3/ResultFrame.exe?Code=rpo2cq1zucjm5gwgk4&fileName=R08020058SEIG.html', 'status': 200, 'final_url': 'https://www.kensakusystem.jp/hyogopref/cgi-bin3/ResultFrame.exe?Code=rpo2cq1zucjm5gwgk4&fileName=R08020058SEIG.html', 'content_type': 'text/html; charset=shift-jis', 'encoding': 'utf-8', 'bytes': 555}
-- フレームのURL: ['/hyogopref/cgi-bin3/r_Speakers.exe?rpo2cq1zucjm5gwgk4//-1/0//10/1/1073741823:255/-1/1//0/0/0', '/hyogopref/cgi-bin3/r_TextFrame.exe?rpo2cq1zucjm5gwgk4/R08020058SEIG.html/-1/0//10/1/-1//0/0/0'] / ページの大きさ: 555文字
+- フレームのURL: ['/hyogopref/cgi-bin3/r_Speakers.exe?rpo2cq1zucjm5gwgk4//-1/0//10/1/1073741823:255/-1/1//0/0/0', '/hyogopref/cgi-bin3/r_TextFrame.exe?rpo2cq1zucjm5gwgk4/R08020058SEIG.html/-1/0//10/1/-1//0/0/0']
+- 本文フレーム: {'url': 'https://www.kensakusystem.jp/hyogopref/cgi-bin3/r_TextFrame.exe?rpo2cq1zucjm5gwgk4/R08020058SEIG.html/-1/0//10/1/-1//0/0/0', 'status': 200, 'final_url': 'https://www.kensakusystem.jp/hyogopref/cgi-bin3/r_TextFrame.exe?rpo2cq1zucjm5gwgk4/R08020058SEIG.html/-1/0//10/1/-1//0/0/0', 'content_type': 'text/html; charset=shift-jis', 'encoding': 'cp932', 'bytes': 587} / 582文字
 
 ## 5. リンクの安定性(AIに渡すURLが使えるか)
 - 会議日が取得できなかったため、テストしていません
 
-取得回数: 15 / 完了
+取得回数: 37 / 完了
