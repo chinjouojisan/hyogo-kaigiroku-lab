@@ -6,6 +6,7 @@
 # 保存するもの: probe_out/report.md(構造の記録)と、画面の骨組み(議事録ではない部分)のHTML。会議録の本文は保存しない。
 import argparse
 import datetime
+import html as htmllib
 import pathlib
 import re
 import sys
@@ -155,6 +156,40 @@ def count_speeches(text):
     return len(re.findall(r"^○", text, re.M))
 
 
+def visible(t):
+    return htmllib.unescape(re.sub(r"<[^>]+>", "", t))
+
+
+def probe_text(fn, tag, srcs, page):
+    """兵庫県の形: 発言者一覧に「No・ページ・発言者・発言ごとのリンク」があり、本文は r_TextFrame で取る。本文は保存しない。"""
+    ents = re.findall(r'No\.(\d+)</font></td><td></td>\s*<td nowrap>\s*(?:<A HREF="r_PageFrame[^>]*><font class="TEXT5">(P\.\d+)</font></A>)?\s*</td>\s*<td nowrap>\s*<A HREF="([^"]*?/(\d+)/0//10/1/\d+//0/0/0)"[^>]*><font class="TEXT5">([^<]*)<', page)
+    rep("- 発言一覧の行: %d件" % len(ents))
+    if not ents:
+        return None
+    roles = Counter(re.sub(r"[（(].*", "", e[4]) for e in ents)
+    rep("- 発言者の呼び名(先頭の語・件数、上位25): %s" % roles.most_common(25))
+    rep("- 最初の5件(No・ページ・位置・呼び名): %s" % [(e[0], e[1], e[3], e[4]) for e in ents[:5]])
+    tf = next((x for x in srcs if "r_TextFrame" in x), None)
+    if tf:
+        tx, info = request(urljoin(CGI, tf))
+        rep("- 本文フレーム(会議日まるごと): %s" % info)
+        if tx is not None:
+            v = visible(tx)
+            marks = Counter(re.findall(r"^\s*([○◎◆●◇△▲□■])", v, re.M))
+            rep("- 本文フレーム: HTML %d文字 / 表示される文字 %d文字 / 行頭の記号: %s / 先頭行: %r" % (
+                len(tx), len(v), dict(marks), (v.strip().split("\n")[0] if v.strip() else "")[:60]))
+            SAMPLE[tag] = len(v)
+    # 発言ごとのリンクで、1発言だけ取れるか(2件)
+    picks = [ents[1]] if len(ents) > 1 else []
+    if len(ents) > 6:
+        picks.append(ents[len(ents) // 2])
+    for e in picks:
+        t2, info2 = request(urljoin(CGI, e[2]))
+        if t2 is not None:
+            rep("- 発言No.%s(%s) のリンク: HTML %d文字 / 表示される文字 %d文字 / URL: %s" % (e[0], e[4], len(t2), len(visible(t2)), e[2]))
+    return [e[3] for e in ents]
+
+
 def probe_day(fn, tag):
     """1日ぶんを取得して、構造の記録だけを残す(本文は保存しない)。"""
     rep("")
@@ -178,7 +213,7 @@ def probe_day(fn, tag):
     pos = re.findall(r"""name=["']?downloadPos["']?\s+value=["']?(\d+)["']?""", page, re.I)
     rep("- 発言位置(downloadPos)の数: %d" % len(pos))
     if not pos:
-        return
+        return probe_text(fn, tag, srcs, page)
 
     def post(chunk):
         return request(CGI + "GetPerson.exe", data=[("Code", CODE), ("fileName", fn)] + [("downloadPos", p) for p in chunk])
