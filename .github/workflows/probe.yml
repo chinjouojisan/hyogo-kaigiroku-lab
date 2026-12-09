@@ -1,1 +1,42 @@
-
+name: probe
+# 兵庫県議会の会議録検索システムの構造を調べる(読むだけ。会議録の本文は保存しない)。
+# 結果は probe_out/report.md にコミットされ、画面の下の「Summary」にも表示される。
+# 手動で動かす: Actions → probe → Run workflow
+on:
+  workflow_dispatch:
+    inputs:
+      year:
+        description: "調べる年(例: 令和 7年)。空なら自動で選ぶ"
+        required: false
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: hyogo-data
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: run probe
+        env:
+          YEAR: ${{ inputs.year }}
+        run: python hyogo_probe.py --year "$YEAR"
+      - name: show report
+        if: always()
+        run: |
+          if [ -f probe_out/report.md ]; then cat probe_out/report.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: commit report
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add probe_out
+          git commit -m "probe: report" || echo "no changes"
+          git pull --rebase --autostash || true
+          git push || true
