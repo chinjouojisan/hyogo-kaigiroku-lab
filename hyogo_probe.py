@@ -104,16 +104,18 @@ def save_html(name, text, limit=300000):
 
 
 def treedepths(page):
+    """画面の中の「開く先」の名前を、重複なしで順に返す。加古川の形(treedepth.value=)と、兵庫県の形(data-depth=)の両方。"""
     out = []
-    for v in re.findall(r"treedepth\.value\s*=\s*'([^']*)'", page):
+    for v in re.findall(r"treedepth\.value\s*=\s*'([^']*)'", page) + re.findall(r'data-depth="([^"]*)"', page):
         if v not in out:
             out.append(v)
     return out
 
 
 def day_links(page):
+    """会議日・書類へのリンク(fileName と表示名)。startPos=0 が付く形(加古川)も、付かない形(兵庫県)も拾う。"""
     out, seen = [], set()
-    for fn, inner in re.findall(r"fileName=([A-Za-z0-9_]+)&(?:amp;)?startPos=0[\"'][^>]*>(.*?)</A>", page, re.S | re.I):
+    for fn, inner in re.findall(r"fileName=([A-Za-z0-9_.]+?)(?:&(?:amp;)?startPos=0)?[\"'][^>]*>(.*?)</A>", page, re.S | re.I):
         if fn in seen:
             continue
         seen.add(fn)
@@ -239,75 +241,93 @@ def main():
     CODE = mc.group(1)
     rep("- Code(最初の取得): %s" % CODE)
 
-    # 3. 会議の木(年 → 会議 → 会議日)
+    # 3. 会議の木(タブ → 会議 → 会議日 / 書類)
     rep("")
     rep("## 3. 年・会議・会議日の一覧")
-    # まず、トップページの「会議録の閲覧」と同じ形(GET)で開く。だめなら POST で開く
     root, info = request(CGI + "See.exe?Code=" + CODE)
     rep("- 会議録の閲覧(GET): %s" % info)
-    if root is not None:
-        save_html("see_get.html", root, 150000)
-    depths = treedepths(root or "")
-    if not depths:
-        rep("- GETでは treedepth が取れませんでした(先頭200字: %s)。POSTで試します" % re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", root or ""))[:200])
-        root = see_post("")
-        if root is None:
-            finish(0)
-        save_html("see_root.html", root, 150000)
-        depths = treedepths(root)
-    rep("- 最初の画面の treedepth の値(最大60): %s" % depths[:60])
-    years = sorted([v for v in depths if label_key(v)], key=label_key, reverse=True)
-    rep("- 年のタブ(新しい順): %s" % years)
-    if not years:
-        guess = ["令和 7年", "令和 6年", "令和 5年"]
-        rep("- 年のタブが見つかりません。推測した表記で試します: %s" % guess)
-        years = guess
-    target = args.year.strip() or (years[1] if len(years) > 1 else years[0])
-    rep("- 調べる年: %s" % target)
-    page = see_post(target)
-    if page is None:
+    if root is None:
         finish(0)
-    save_html("see_year.html", page, 150000)
-    sessions = [v for v in treedepths(page) if v.startswith(target) and len(v.strip()) > len(target)]
-    rep("- この年の会議の数: %d" % len(sessions))
-    for s in sessions[:40]:
-        rep("  - %s" % s)
-    if not sessions:
-        rep("- 会議が取れません。see_year.html を見て、年の開き方を確認する必要があります")
+    save_html("see_get.html", root, 150000)
+    depths = treedepths(root)
+    tabs = [v for v in depths if label_key(v)]
+    items = [v for v in depths if not label_key(v)]
+    docs = day_links(root)
+    rep("- タブ(開く先): %s" % tabs)
+    rep("- この画面に出ている会議・委員会(%d件): %s" % (len(items), [v.strip() for v in items]))
+    rep("- この画面に出ている書類へのリンク %d件。種類(fileNameの末尾の文字): %s" % (
+        len(docs), dict(Counter(re.sub(r"^[A-Z]\d+", "", d[0]).replace(".html", "") for d in docs))))
+    if not tabs:
+        rep("- タブが見つかりません。see_get.html を見て、構造を確認する必要があります")
         finish(0)
 
-    # 4. 各会議の会議日(最大12会議)
+    # 別のタブを開いてみる(上2つ)
+    tab_items = {}
+    for i, tb in enumerate(tabs[:2]):
+        pg = see_post(tb)
+        if pg is None:
+            continue
+        save_html("see_tab%d.html" % i, pg, 150000)
+        its = [v for v in treedepths(pg) if not label_key(v)]
+        dl = day_links(pg)
+        yrs = sorted(set(re.findall(r"(?:令和|平成|昭和)\s*(?:\d+|元)年", " ".join(its + [d[1] for d in dl]))))
+        tab_items[tb] = its
+        rep("- タブ「%s」を開く: 会議・委員会 %d件 / 書類リンク %d件 / 出てくる年の表記: %s" % (tb, len(its), len(dl), yrs))
+        rep("  - 会議・委員会(最大40): %s" % [v.strip() for v in its[:40]])
+
+    # 4. 調べる会議の選び方
     rep("")
-    rep("### 会議ごとの会議日(最大12会議)")
+    rep("### 会議ごとの会議日")
+    pool = tab_items.get(tabs[0]) or items
+    target = args.year.strip() or "令和 7年"
+
+    def pick(cond):
+        for v in pool:
+            if v.startswith(target) and cond(v):
+                return v
+        for v in pool:
+            if cond(v):
+                return v
+        return None
+
+    honkaigi = pick(lambda v: "定例会" in v and "速報" not in v)
+    iinkai = pick(lambda v: "常任委員会" in v)
+    unei = pick(lambda v: "議会運営委員会" in v)
+    chosen = [("honkaigi", honkaigi), ("iinkai", iinkai), ("unei", unei)]
+    rep("- 調べる会議: %s" % [(t, v.strip() if v else None) for t, v in chosen])
     days_by_session = {}
-    for i, s in enumerate(sessions[:12]):
-        sp = see_post(s)
+    for tag, v in chosen:
+        if not v:
+            continue
+        sp = see_post(v)
+        if sp is not None and not day_links(sp):
+            # 末尾の空白を取って開き直す
+            sp2 = see_post(v.strip())
+            if sp2 is not None and day_links(sp2):
+                rep("- 注意: 末尾の空白を取らないと開けませんでした: %r" % v)
+                sp = sp2
         if sp is None:
             continue
-        if i == 0:
-            save_html("see_session.html", sp, 150000)
+        save_html("see_session_%s.html" % tag, sp, 150000)
         dl = day_links(sp)
-        days_by_session[s] = dl
-        rep("- %s -> 会議日 %d: %s" % (s.strip(), len(dl), [d[0] for d in dl[:8]]))
-    if not any(days_by_session.values()):
-        rep("- 会議日のリンクが取れません。see_session.html を見て、リンクの形を確認する必要があります")
-        # fileName の形を手がかりとして出す
-        rep("- 参考: fileName= の出現: %s" % re.findall(r"fileName=([^&\"' ]+)", page)[:10])
-        finish(0)
+        sub = [x for x in treedepths(sp) if not label_key(x) and x not in pool]
+        days_by_session[tag] = dl
+        rep("- %s -> 会議日・書類 %d件: %s" % (v.strip(), len(dl), dl[:10]))
+        if sub:
+            rep("  - さらに下の階層の開く先(最大10): %s" % [x.strip() for x in sub[:10]])
 
-    # 5. 会議日のテスト取得(本会議1日・委員会1日)
+    # 5. 会議日のテスト取得(本会議・委員会・議会運営委員会)
     rep("")
     rep("## 4. 会議日の取得テスト")
-    honkaigi = next((s for s in days_by_session if re.search(r"(定例会|臨時会)", s) and "委員会" not in s and days_by_session[s]), None)
-    iinkai = next((s for s in days_by_session if "委員会" in s and days_by_session[s]), None)
     first_pos = None
     first_fn = None
-    for tag, s in (("honkaigi", honkaigi), ("iinkai", iinkai)):
-        if not s:
-            rep("- %s: 該当する会議が見つかりませんでした" % tag)
+    for tag in ("honkaigi", "iinkai", "unei"):
+        dl = days_by_session.get(tag) or []
+        if not dl:
+            rep("- %s: 会議日が取れていません" % tag)
             continue
-        fn = days_by_session[s][0][0]
-        rep("- %s のテスト: 会議=%s / 会議日=%s" % (tag, s.strip(), days_by_session[s][0]))
+        fn = dl[0][0]
+        rep("- %s のテスト: 会議日=%s" % (tag, dl[0]))
         try:
             pos = probe_day(fn, tag)
         except Exception:
@@ -315,6 +335,18 @@ def main():
             pos = None
         if pos and first_pos is None:
             first_pos, first_fn = pos, fn
+
+    # 請願などの書類を1件
+    sei = next((d for d in docs if "SEIG" in d[0]), None)
+    if sei:
+        rep("")
+        rep("### 書類(請願)の取得テスト: %s" % (sei,))
+        fr, info = request(CGI + "ResultFrame.exe?Code=%s&fileName=%s" % (CODE, sei[0]))
+        rep("- %s" % info)
+        if fr is not None:
+            srcs = re.findall(r"""<FRAME[^>]+SRC=["']([^"']+)["']""", fr, re.I)
+            rep("- フレームのURL: %s / ページの大きさ: %d文字" % (srcs, len(fr)))
+            save_html("frame_seigan.html", fr, 50000)
 
     # 6. リンクの安定性
     rep("")
