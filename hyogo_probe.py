@@ -16,7 +16,7 @@ from collections import Counter
 from urllib.parse import urlencode, urljoin
 from urllib.robotparser import RobotFileParser
 
-HOST = "http://www.kensakusystem.jp/"
+HOST = "https://www.kensakusystem.jp/"
 BASE = HOST + "hyogopref/"
 INDEX = BASE + "index.html"
 ROBOTS = HOST + "robots.txt"
@@ -242,11 +242,19 @@ def main():
     # 3. 会議の木(年 → 会議 → 会議日)
     rep("")
     rep("## 3. 年・会議・会議日の一覧")
-    root = see_post("")
-    if root is None:
-        finish(0)
-    save_html("see_root.html", root, 150000)
-    depths = treedepths(root)
+    # まず、トップページの「会議録の閲覧」と同じ形(GET)で開く。だめなら POST で開く
+    root, info = request(CGI + "See.exe?Code=" + CODE)
+    rep("- 会議録の閲覧(GET): %s" % info)
+    if root is not None:
+        save_html("see_get.html", root, 150000)
+    depths = treedepths(root or "")
+    if not depths:
+        rep("- GETでは treedepth が取れませんでした(先頭200字: %s)。POSTで試します" % re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", root or ""))[:200])
+        root = see_post("")
+        if root is None:
+            finish(0)
+        save_html("see_root.html", root, 150000)
+        depths = treedepths(root)
     rep("- 最初の画面の treedepth の値(最大60): %s" % depths[:60])
     years = sorted([v for v in depths if label_key(v)], key=label_key, reverse=True)
     rep("- 年のタブ(新しい順): %s" % years)
