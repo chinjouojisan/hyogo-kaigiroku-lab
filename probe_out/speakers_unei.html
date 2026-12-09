@@ -1,0 +1,510 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+<HEAD>
+<META http-equiv="Content-Type" content="text/html; charset=Shift_JIS">
+<TITLE>会議録の閲覧と検索</TITLE>
+<script language="javaScript" src="/hyogopref/style2.js?"></script>
+<script language="javaScript" src="/hyogopref/js/r_Speakers.js?"></script>
+</HEAD>
+<BODY bgColor=#ffffff>
+<table width=100%><tr>
+<td nowrap></td>
+<td nowrap align=right><A href="/hyogopref/cgi-bin3/Search2.exe?Code=rpo2cq1zucjm5gwgk4" target="_top"><IMG src="/hyogopref/image/button02.gif" alt="検索画面へ" border=0></a></td>
+</tr></table>
+<br>
+<form name="viewtree" action="/hyogopref/cgi-bin3/r_Speakers.exe" method="POST">
+<input type="hidden" name="Code" value="rpo2cq1zucjm5gwgk4">
+<input type="hidden" name="speaker" value="">
+<input type="hidden" name="keyMode" value="10">
+<input type="hidden" name="searchMode" value="1">
+<input type="hidden" name="dMode" value="4">
+<input type="hidden" name="speakerMode" value="1">
+<input type="hidden" name="FUNC" value="">
+<input type="hidden" name="treedepth" value="">
+<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0"><TR><TD><IMG SRC="/hyogopref/image/k01.gif" WIDTH="9" HEIGHT="9"></TD><TD BGCOLOR="#cedcfd"><IMG SRC="/hyogopref/image/bit.gif" WIDTH="9" HEIGHT="9"></TD><TD><IMG SRC="/hyogopref/image/k02.gif" WIDTH="9" HEIGHT="9"></TD></TR><TR><TD BGCOLOR="#cedcfd"><IMG SRC="/hyogopref/image/bit.gif" WIDTH="9" HEIGHT="9"></TD><TD BGCOLOR="#cedcfd"><table>
+<tr><td nowrap>
+<input type="checkbox" name="alltarget" class="js-checkalltarget" checked ><font class="TEXT5"> すべて</font><br>
+</td></tr>
+<tr><td nowrap>
+<input type=checkbox name="eTarget" value="1" checked class="js-etarget-checkbox">
+<font class="TEXT5">本会議録</font>
+</td></tr>
+<tr><td nowrap>
+<input type=checkbox name="eTarget" value="2" checked class="js-etarget-checkbox">
+<font class="TEXT5">予算特別委員会会議録</font>
+</td></tr>
+<tr><td nowrap>
+<input type=checkbox name="eTarget" value="3" checked class="js-etarget-checkbox">
+<font class="TEXT5">決算特別委員会会議録</font>
+</td></tr>
+<tr><td nowrap>
+<input type=checkbox name="eTarget" value="4" checked class="js-etarget-checkbox">
+<font class="TEXT5">総務常任委員会会議録</font>
+</td></tr>
+<tr><td nowrap>
+<input type=checkbox name="eTarget" value="5" checked class="js-etarget-checkbox">
+<font class="TEXT5">産業労働常任委員会会議録</font>
+</td></tr>
+<tr><td nowrap>
+<input type=checkbox name="eTarget" value="6" checked class="js-etarget-checkbox">
+<font class="TEXT5">農林水産常任委員会会議録</font>
+</td></tr>
+<tr><td nowrap>
+<input type=checkbox name="eTarget" value="7" checked class="js-etarget-checkbox">
+<font class="TEXT5">農政環境常任委員会会議録</font>
+</td></tr>
+<tr><td nowrap>
+<input type=checkbox name="eTarget" value="8" checked class="js-etarget-checkbox">
+<font class="TEXT5">建設常任委員会会議録</font>
+</td></tr>
+<tr><td nowrap>
+<input type=checkbox name="eTarget" value="9" checked class="js-etarget-checkbox">
+<font class="TEXT5">文教常任委員会会議録</font>
+</td></tr>
+<tr><td nowrap>
+<input type=checkbox name="eTarget" value="10" checked class="js-etarget-checkbox">
+<font class="TEXT5">警察常任委員会会議録</font>
+</td></tr>
+<tr><td nowrap>
+<input type=checkbox name="eTarget" value="11" checked class="js-etarget-checkbox">
+<font class="TEXT5">健康生活常任委員会会議録</font>
+</td></tr>
+<tr><td nowrap>
+<input type=checkbox name="eTarget" value="12" checked class="js-etarget-checkbox">
+<font class="TEXT5">健康福祉常任委員会会議録</font>
+</td></tr>
+<tr><td nowrap>
+<input type=checkbox name="eTarget" value="13" checked class="js-etarget-checkbox">
+<font class="TEXT5">議会運営委員会会議録</font>
+</td></tr>
+<tr><td nowrap>
+<input type=checkbox name="eTarget" value="14" checked class="js-etarget-checkbox">
+<font class="TEXT5">議員定数等調査特別委員会会議録</font>
+</td></tr>
+<tr><td nowrap>
+<input type=checkbox name="eTarget" value="15" checked class="js-etarget-checkbox">
+<font class="TEXT5">新議会世話人会会議録</font>
+</td></tr>
+<tr><td nowrap>
+<input type=checkbox name="eTarget" value="16" checked class="js-etarget-checkbox">
+<font class="TEXT5">行財政構造改革調査特別委員会会議録</font>
+</td></tr>
+<tr><td nowrap>
+<input type=checkbox name="eTarget" value="17" checked class="js-etarget-checkbox">
+<font class="TEXT5">行財政運営調査特別委員会会議録</font>
+</td></tr>
+<tr><td nowrap>
+<input type=checkbox name="eTarget" value="18" checked class="js-etarget-checkbox">
+<font class="TEXT5">自然災害・復興対策調査特別委員会会議録</font>
+</td></tr>
+<tr><td nowrap>
+<input type=checkbox name="eTarget" value="19" checked class="js-etarget-checkbox">
+<font class="TEXT5">少子化対策調査特別委員会会議録</font>
+</td></tr>
+<tr><td nowrap>
+<input type=checkbox name="eTarget" value="20" checked class="js-etarget-checkbox">
+<font class="TEXT5">広域連合に関する特別委員会会議録</font>
+</td></tr>
+<tr><td nowrap>
+<input type=checkbox name="eTarget" value="21" checked class="js-etarget-checkbox">
+<font class="TEXT5">議会改革等調査検討委員会会議録</font>
+</td></tr>
+<tr><td nowrap>
+<input type=checkbox name="eTarget" value="22" checked class="js-etarget-checkbox">
+<font class="TEXT5">議会改革検証委員会会議録</font>
+</td></tr>
+<tr><td nowrap>
+<input type=checkbox name="eTarget" value="23" checked class="js-etarget-checkbox">
+<font class="TEXT5">県庁舎等再整備協議会会議録</font>
+</td></tr>
+<tr><td nowrap>
+<input type=checkbox name="eTarget" value="24" checked class="js-etarget-checkbox">
+<font class="TEXT5">健康福祉常任委員会条例検討小委員会会議録</font>
+</td></tr>
+<tr><td nowrap>
+<input type=checkbox name="eTarget" value="25" checked class="js-etarget-checkbox">
+<font class="TEXT5">議員定数等調査特別委員会小委員会会議録</font>
+</td></tr>
+<tr><td nowrap>
+<input type=checkbox name="eTarget" value="26" checked class="js-etarget-checkbox">
+<font class="TEXT5">選挙期日と議員任期のあり方検討会会議録</font>
+</td></tr>
+<tr><td nowrap>
+<input type=checkbox name="eTarget" value="27" checked class="js-etarget-checkbox">
+<font class="TEXT5">県政改革調査特別委員会会議録</font>
+</td></tr>
+<tr><td nowrap>
+<input type=checkbox name="eTarget" value="28" checked class="js-etarget-checkbox">
+<font class="TEXT5">文書問題調査特別委員会会議録</font>
+</td></tr>
+<tr><td nowrap>
+<input type=checkbox name="eTarget" value="29" checked class="js-etarget-checkbox">
+<font class="TEXT5">新議会棟整備協議会会議録</font>
+</td></tr>
+<tr><td nowrap>
+<input type=checkbox name="eTarget" value="33" checked class="js-etarget-checkbox">
+<font class="TEXT5">討論</font>
+</td></tr>
+<tr><td nowrap>
+<input type=checkbox name="eTarget" value="34" checked class="js-etarget-checkbox">
+<font class="TEXT5">決議</font>
+</td></tr>
+<tr><td nowrap>
+<input type=checkbox name="eTarget" value="35" checked class="js-etarget-checkbox">
+<font class="TEXT5">請願文書表</font>
+</td></tr>
+<tr><td nowrap>
+<input type=checkbox name="eTarget" value="36" checked class="js-etarget-checkbox">
+<font class="TEXT5">意見書</font>
+</td></tr>
+<tr><td nowrap>
+<input type=checkbox name="eTarget" value="37" checked class="js-etarget-checkbox">
+<font class="TEXT5">陳情文書表</font>
+</td></tr>
+</table>
+</TD><TD BGCOLOR="#cedcfd"><IMG SRC="/hyogopref/image/bit.gif" WIDTH="9" HEIGHT="9"></TD></TR><TR><TD><IMG SRC="/hyogopref/image/k03.gif" WIDTH="9" HEIGHT="9"></TD><TD BGCOLOR="#cedcfd"><IMG SRC="/hyogopref/image/bit.gif" WIDTH="9" HEIGHT="9"></TD><TD><IMG SRC="/hyogopref/image/k04.gif" WIDTH="9" HEIGHT="9"></TD></TR></TABLE><br>
+<font class="TEXT5"><b>みたい年の会議録をクリック下さい。</b></font></br>
+<br>
+<table>
+<tr>
+<td nowrap>
+<A href="#" class="js-tree-submit" data-depth="令和 8年">
+<IMG src="/hyogopref/image/cross.gif" border=0></a></td>
+<td nowrap colspan=3>
+<A href="#" class="js-tree-submit" data-depth="令和 8年">
+<font class="TEXT5">令和 8年</font></a></td>
+</tr>
+<tr>
+<td nowrap>
+<A href="#" class="js-tree-submit" data-depth="令和 7年">
+<IMG src="/hyogopref/image/cross.gif" border=0></a></td>
+<td nowrap colspan=3>
+<A href="#" class="js-tree-submit" data-depth="令和 7年">
+<font class="TEXT5">令和 7年</font></a></td>
+</tr>
+<tr>
+<td nowrap>
+<A href="#" class="js-tree-submit" data-depth="令和 6年">
+<IMG src="/hyogopref/image/cross.gif" border=0></a></td>
+<td nowrap colspan=3>
+<A href="#" class="js-tree-submit" data-depth="令和 6年">
+<font class="TEXT5">令和 6年</font></a></td>
+</tr>
+<tr>
+<td nowrap>
+<A href="#" class="js-tree-submit" data-depth="令和 5年">
+<IMG src="/hyogopref/image/cross.gif" border=0></a></td>
+<td nowrap colspan=3>
+<A href="#" class="js-tree-submit" data-depth="令和 5年">
+<font class="TEXT5">令和 5年</font></a></td>
+</tr>
+<tr>
+<td nowrap>
+<A href="#" class="js-tree-submit" data-depth="令和 4年">
+<IMG src="/hyogopref/image/cross.gif" border=0></a></td>
+<td nowrap colspan=3>
+<A href="#" class="js-tree-submit" data-depth="令和 4年">
+<font class="TEXT5">令和 4年</font></a></td>
+</tr>
+<tr>
+<td nowrap>
+<A href="#" class="js-tree-submit" data-depth="令和 3年">
+<IMG src="/hyogopref/image/cross.gif" border=0></a></td>
+<td nowrap colspan=3>
+<A href="#" class="js-tree-submit" data-depth="令和 3年">
+<font class="TEXT5">令和 3年</font></a></td>
+</tr>
+<tr>
+<td nowrap>
+<A href="#" class="js-tree-submit" data-depth="令和 2年">
+<IMG src="/hyogopref/image/cross.gif" border=0></a></td>
+<td nowrap colspan=3>
+<A href="#" class="js-tree-submit" data-depth="令和 2年">
+<font class="TEXT5">令和 2年</font></a></td>
+</tr>
+<tr>
+<td nowrap>
+<A href="#" class="js-tree-submit" data-depth="令和元年">
+<IMG src="/hyogopref/image/cross.gif" border=0></a></td>
+<td nowrap colspan=3>
+<A href="#" class="js-tree-submit" data-depth="令和元年">
+<font class="TEXT5">令和元年</font></a></td>
+</tr>
+<tr>
+<td nowrap>
+<A href="#" class="js-tree-submit" data-depth="平成31年">
+<IMG src="/hyogopref/image/cross.gif" border=0></a></td>
+<td nowrap colspan=3>
+<A href="#" class="js-tree-submit" data-depth="平成31年">
+<font class="TEXT5">平成31年</font></a></td>
+</tr>
+<tr>
+<td nowrap>
+<A href="#" class="js-tree-submit" data-depth="平成30年">
+<IMG src="/hyogopref/image/cross.gif" border=0></a></td>
+<td nowrap colspan=3>
+<A href="#" class="js-tree-submit" data-depth="平成30年">
+<font class="TEXT5">平成30年</font></a></td>
+</tr>
+<tr>
+<td nowrap>
+<A href="#" class="js-tree-submit" data-depth="平成29年">
+<IMG src="/hyogopref/image/cross.gif" border=0></a></td>
+<td nowrap colspan=3>
+<A href="#" class="js-tree-submit" data-depth="平成29年">
+<font class="TEXT5">平成29年</font></a></td>
+</tr>
+<tr>
+<td nowrap>
+<A href="#" class="js-tree-submit" data-depth="平成28年">
+<IMG src="/hyogopref/image/cross.gif" border=0></a></td>
+<td nowrap colspan=3>
+<A href="#" class="js-tree-submit" data-depth="平成28年">
+<font class="TEXT5">平成28年</font></a></td>
+</tr>
+<tr>
+<td nowrap>
+<A href="#" class="js-tree-submit" data-depth="平成27年">
+<IMG src="/hyogopref/image/cross.gif" border=0></a></td>
+<td nowrap colspan=3>
+<A href="#" class="js-tree-submit" data-depth="平成27年">
+<font class="TEXT5">平成27年</font></a></td>
+</tr>
+<tr>
+<td nowrap>
+<A href="#" class="js-tree-submit" data-depth="平成26年">
+<IMG src="/hyogopref/image/cross.gif" border=0></a></td>
+<td nowrap colspan=3>
+<A href="#" class="js-tree-submit" data-depth="平成26年">
+<font class="TEXT5">平成26年</font></a></td>
+</tr>
+<tr>
+<td nowrap>
+<A href="#" class="js-tree-submit" data-depth="平成25年">
+<IMG src="/hyogopref/image/cross.gif" border=0></a></td>
+<td nowrap colspan=3>
+<A href="#" class="js-tree-submit" data-depth="平成25年">
+<font class="TEXT5">平成25年</font></a></td>
+</tr>
+<tr>
+<td nowrap>
+<A href="#" class="js-tree-submit" data-depth="平成24年">
+<IMG src="/hyogopref/image/cross.gif" border=0></a></td>
+<td nowrap colspan=3>
+<A href="#" class="js-tree-submit" data-depth="平成24年">
+<font class="TEXT5">平成24年</font></a></td>
+</tr>
+<tr>
+<td nowrap>
+<A href="#" class="js-tree-submit" data-depth="平成23年">
+<IMG src="/hyogopref/image/cross.gif" border=0></a></td>
+<td nowrap colspan=3>
+<A href="#" class="js-tree-submit" data-depth="平成23年">
+<font class="TEXT5">平成23年</font></a></td>
+</tr>
+<tr>
+<td nowrap>
+<A href="#" class="js-tree-submit" data-depth="平成22年">
+<IMG src="/hyogopref/image/cross.gif" border=0></a></td>
+<td nowrap colspan=3>
+<A href="#" class="js-tree-submit" data-depth="平成22年">
+<font class="TEXT5">平成22年</font></a></td>
+</tr>
+<tr>
+<td nowrap>
+<A href="#" class="js-tree-submit" data-depth="平成21年">
+<IMG src="/hyogopref/image/cross.gif" border=0></a></td>
+<td nowrap colspan=3>
+<A href="#" class="js-tree-submit" data-depth="平成21年">
+<font class="TEXT5">平成21年</font></a></td>
+</tr>
+<tr>
+<td nowrap>
+<A href="#" class="js-tree-submit" data-depth="平成20年">
+<IMG src="/hyogopref/image/cross.gif" border=0></a></td>
+<td nowrap colspan=3>
+<A href="#" class="js-tree-submit" data-depth="平成20年">
+<font class="TEXT5">平成20年</font></a></td>
+</tr>
+<tr>
+<td nowrap>
+<A href="#" class="js-tree-submit" data-depth="平成19年">
+<IMG src="/hyogopref/image/cross.gif" border=0></a></td>
+<td nowrap colspan=3>
+<A href="#" class="js-tree-submit" data-depth="平成19年">
+<font class="TEXT5">平成19年</font></a></td>
+</tr>
+<tr>
+<td nowrap>
+<A href="#" class="js-tree-submit" data-depth="平成18年">
+<IMG src="/hyogopref/image/cross.gif" border=0></a></td>
+<td nowrap colspan=3>
+<A href="#" class="js-tree-submit" data-depth="平成18年">
+<font class="TEXT5">平成18年</font></a></td>
+</tr>
+<tr>
+<td nowrap>
+<A href="#" class="js-tree-submit" data-depth="平成17年">
+<IMG src="/hyogopref/image/cross.gif" border=0></a></td>
+<td nowrap colspan=3>
+<A href="#" class="js-tree-submit" data-depth="平成17年">
+<font class="TEXT5">平成17年</font></a></td>
+</tr>
+<tr>
+<td nowrap>
+<A href="#" class="js-tree-submit" data-depth="平成16年">
+<IMG src="/hyogopref/image/cross.gif" border=0></a></td>
+<td nowrap colspan=3>
+<A href="#" class="js-tree-submit" data-depth="平成16年">
+<font class="TEXT5">平成16年</font></a></td>
+</tr>
+<tr>
+<td nowrap>
+<A href="#" class="js-tree-submit" data-depth="平成15年">
+<IMG src="/hyogopref/image/cross.gif" border=0></a></td>
+<td nowrap colspan=3>
+<A href="#" class="js-tree-submit" data-depth="平成15年">
+<font class="TEXT5">平成15年</font></a></td>
+</tr>
+<tr>
+<td nowrap>
+<A href="#" class="js-tree-submit" data-depth="平成14年">
+<IMG src="/hyogopref/image/cross.gif" border=0></a></td>
+<td nowrap colspan=3>
+<A href="#" class="js-tree-submit" data-depth="平成14年">
+<font class="TEXT5">平成14年</font></a></td>
+</tr>
+<tr>
+<td nowrap>
+<A href="#" class="js-tree-submit" data-depth="平成13年">
+<IMG src="/hyogopref/image/cross.gif" border=0></a></td>
+<td nowrap colspan=3>
+<A href="#" class="js-tree-submit" data-depth="平成13年">
+<font class="TEXT5">平成13年</font></a></td>
+</tr>
+<tr>
+<td nowrap>
+<A href="#" class="js-tree-submit" data-depth="平成12年">
+<IMG src="/hyogopref/image/cross.gif" border=0></a></td>
+<td nowrap colspan=3>
+<A href="#" class="js-tree-submit" data-depth="平成12年">
+<font class="TEXT5">平成12年</font></a></td>
+</tr>
+<tr>
+<td nowrap>
+<A href="#" class="js-tree-submit" data-depth="平成11年">
+<IMG src="/hyogopref/image/cross.gif" border=0></a></td>
+<td nowrap colspan=3>
+<A href="#" class="js-tree-submit" data-depth="平成11年">
+<font class="TEXT5">平成11年</font></a></td>
+</tr>
+<tr>
+<td nowrap>
+<A href="#" class="js-tree-submit" data-depth="平成10年">
+<IMG src="/hyogopref/image/cross.gif" border=0></a></td>
+<td nowrap colspan=3>
+<A href="#" class="js-tree-submit" data-depth="平成10年">
+<font class="TEXT5">平成10年</font></a></td>
+</tr>
+<tr>
+<td nowrap>
+<A href="#" class="js-tree-submit" data-depth="平成 9年">
+<IMG src="/hyogopref/image/cross.gif" border=0></a></td>
+<td nowrap colspan=3>
+<A href="#" class="js-tree-submit" data-depth="平成 9年">
+<font class="TEXT5">平成 9年</font></a></td>
+</tr>
+<tr>
+<td nowrap>
+<A href="#" class="js-tree-submit" data-depth="平成 8年">
+<IMG src="/hyogopref/image/cross.gif" border=0></a></td>
+<td nowrap colspan=3>
+<A href="#" class="js-tree-submit" data-depth="平成 8年">
+<font class="TEXT5">平成 8年</font></a></td>
+</tr>
+<tr>
+<td nowrap>
+<A href="#" class="js-tree-submit" data-depth="平成 7年">
+<IMG src="/hyogopref/image/cross.gif" border=0></a></td>
+<td nowrap colspan=3>
+<A href="#" class="js-tree-submit" data-depth="平成 7年">
+<font class="TEXT5">平成 7年</font></a></td>
+</tr>
+<tr>
+<td nowrap>
+<A href="#" class="js-tree-submit" data-depth="平成 6年">
+<IMG src="/hyogopref/image/cross.gif" border=0></a></td>
+<td nowrap colspan=3>
+<A href="#" class="js-tree-submit" data-depth="平成 6年">
+<font class="TEXT5">平成 6年</font></a></td>
+</tr>
+<tr>
+<td nowrap>
+<A href="#" class="js-tree-submit" data-depth="平成 5年">
+<IMG src="/hyogopref/image/cross.gif" border=0></a></td>
+<td nowrap colspan=3>
+<A href="#" class="js-tree-submit" data-depth="平成 5年">
+<font class="TEXT5">平成 5年</font></a></td>
+</tr>
+<tr>
+<td nowrap>
+<A href="#" class="js-tree-submit" data-depth="平成 4年">
+<IMG src="/hyogopref/image/cross.gif" border=0></a></td>
+<td nowrap colspan=3>
+<A href="#" class="js-tree-submit" data-depth="平成 4年">
+<font class="TEXT5">平成 4年</font></a></td>
+</tr>
+<tr>
+<td nowrap>
+<A href="#" class="js-tree-submit" data-depth="平成 3年">
+<IMG src="/hyogopref/image/cross.gif" border=0></a></td>
+<td nowrap colspan=3>
+<A href="#" class="js-tree-submit" data-depth="平成 3年">
+<font class="TEXT5">平成 3年</font></a></td>
+</tr>
+<tr>
+<td nowrap>
+<A href="#" class="js-tree-submit" data-depth="平成 2年">
+<IMG src="/hyogopref/image/cross.gif" border=0></a></td>
+<td nowrap colspan=3>
+<A href="#" class="js-tree-submit" data-depth="平成 2年">
+<font class="TEXT5">平成 2年</font></a></td>
+</tr>
+<tr>
+<td nowrap>
+<A href="#" class="js-tree-submit" data-depth="平成元年">
+<IMG src="/hyogopref/image/cross.gif" border=0></a></td>
+<td nowrap colspan=3>
+<A href="#" class="js-tree-submit" data-depth="平成元年">
+<font class="TEXT5">平成元年</font></a></td>
+</tr>
+<tr>
+<td nowrap>
+<A href="#" class="js-tree-submit" data-depth="昭和63年">
+<IMG src="/hyogopref/image/cross.gif" border=0></a></td>
+<td nowrap colspan=3>
+<A href="#" class="js-tree-submit" data-depth="昭和63年">
+<font class="TEXT5">昭和63年</font></a></td>
+</tr>
+<tr>
+<td nowrap>
+<A href="#" class="js-tree-submit" data-depth="昭和62年">
+<IMG src="/hyogopref/image/cross.gif" border=0></a></td>
+<td nowrap colspan=3>
+<A href="#" class="js-tree-submit" data-depth="昭和62年">
+<font class="TEXT5">昭和62年</font></a></td>
+</tr>
+<tr>
+<td nowrap>
+<A href="#" class="js-tree-submit" data-depth="昭和61年">
+<IMG src="/hyogopref/image/cross.gif" border=0></a></td>
+<td nowrap colspan=3>
+<A href="#" class="js-tree-submit" data-depth="昭和61年">
+<font class="TEXT5">昭和61年</font></a></td>
+</tr>
+</table>
+</form>
+<A HREF="/hyogopref/sapphire.html" target="_top"><IMG src="/hyogopref/image/button21.gif" alt="ホームへ戻る" border=0></a><br>
+<A HREF="#" class="js-history-back" target="_top"><IMG src="/hyogopref/image/button31.gif" alt="前へ戻る" border=0></a><br>
+</BODY>
+</HTML>
