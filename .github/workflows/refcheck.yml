@@ -1,0 +1,35 @@
+name: refcheck
+# 兵庫県の発言のURLが、参照元・UA・Cookie が無いと開けないかを確かめる(読むだけ。本文は保存しない)。
+# 結果は probe_out/refcheck.md にコミットされ、画面の下の「Summary」にも表示される。
+# 手動で動かす: Actions → refcheck → Run workflow
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: hyogo-data
+  cancel-in-progress: false
+jobs:
+  refcheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: run refcheck
+        run: python hyogo_refcheck.py
+      - name: show report
+        if: always()
+        run: |
+          if [ -f probe_out/refcheck.md ]; then cat probe_out/refcheck.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: commit report
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add probe_out
+          git commit -m "refcheck: report" || echo "no changes"
+          git pull --rebase --autostash || true
+          git push || true
