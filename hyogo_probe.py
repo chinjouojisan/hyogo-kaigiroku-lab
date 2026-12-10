@@ -161,8 +161,35 @@ def visible(t):
     return htmllib.unescape(re.sub(r"<[^>]+>", "", t))
 
 
+def fetch_deep(url, label, tag, max_depth=3):
+    """r_TextFrame は枠(フレーム)だけを返すので、中の枠をたどって本文の大きさを調べる。本文は保存しない(枠の骨組みだけ保存)。
+    戻り値: (表示される文字数, 本文のHTML or None, エラー表示の有無)"""
+    cur = url
+    last = None
+    for depth in range(max_depth):
+        t, info = request(urljoin(CGI, cur))
+        if t is None:
+            return None, None, False
+        v = visible(t)
+        err = "議会名が登録されていません" in v
+        frames = re.findall(r"""<FRAME[^>]+SRC=["']([^"']+)["']""", t, re.I)
+        rep("  - [%s] %d段目: HTML %d文字 / 表示される文字 %d文字 / エラー表示: %s / 枠: %s" % (
+            label, depth + 1, len(t), len(v), err, [f[:100] for f in frames]))
+        if len(t) < 3000 and depth == 0:
+            save_html("textframe_%s.html" % tag, t, 5000)
+        last = (len(v), t, err)
+        if err or not frames:
+            return last
+        cur = max(frames, key=len) if len(frames) > 1 else frames[0]
+        # 本文らしい枠(Text / Body を含む)があればそれを優先
+        pref = [f for f in frames if re.search(r"(?i)text|body|honbun|contents", f) and "Speakers" not in f]
+        if pref:
+            cur = pref[0]
+    return last
+
+
 def probe_text(fn, tag, srcs, page, page_url=None):
-    """兵庫県の形: 発言者一覧に「No・ページ・発言者・発言ごとのリンク」があり、本文は r_TextFrame で取る。本文は保存しない。"""
+    """兵庫県の形: 発言者一覧に「No・ページ・発言者・発言ごとのリンク」があり、本文は r_TextFrame の中の枠で取る。本文は保存しない。"""
     ents = re.findall(r'No\.(\d+)</font></td><td></td>\s*<td nowrap>\s*(?:<A HREF="r_PageFrame[^>]*><font class="TEXT5">(P\.\d+)</font></A>)?\s*</td>\s*<td nowrap>\s*<A HREF="([^"]*?/(\d+)/0//10/1/\d+//0/0/0)"[^>]*><font class="TEXT5">([^<]*)<', page)
     rep("- 発言一覧の行: %d件" % len(ents))
     if not ents:
@@ -172,33 +199,18 @@ def probe_text(fn, tag, srcs, page, page_url=None):
     rep("- 最初の5件(No・ページ・位置・呼び名): %s" % [(e[0], e[1], e[3], e[4]) for e in ents[:5]])
     tf = next((x for x in srcs if "r_TextFrame" in x), None)
     if tf:
-        tx, info = request(urljoin(CGI, tf))
-        rep("- 本文フレーム(会議日まるごと): %s" % info)
-        if tx is not None:
-            v = visible(tx)
+        n, html_, err = fetch_deep(tf, "会議日まるごと", tag)
+        if html_ is not None:
+            v = visible(html_)
             marks = Counter(re.findall(r"^\s*([○◎◆●◇△▲□■])", v, re.M))
-            err = "議会名が登録されていません" in v
-            rep("- 本文フレーム: HTML %d文字 / 表示される文字 %d文字 / エラー表示(議会名が登録されていません): %s / 行頭の記号: %s / 先頭行: %r" % (
-                len(tx), len(v), err, dict(marks), ("" if err else (v.strip().split("\n")[0] if v.strip() else ""))[:60]))
-            if err:
-                rep("- 注意: 本文フレームが、エラーの表示になっています。取り方の見直しが必要です")
-            SAMPLE[tag] = len(v)
-    # 発言ごとのリンクで、1発言だけ取れるか(2件)
-    picks = [ents[1]] if len(ents) > 1 else []
-    if len(ents) > 6:
-        picks.append(ents[len(ents) // 2])
-    for e in picks:
-        t2, info2 = request(urljoin(CGI, e[2]))
-        if t2 is not None:
-            v2 = visible(t2)
-            err2 = "議会名が登録されていません" in v2
-            rep("- 発言No.%s(%s) のリンク: HTML %d文字 / 表示される文字 %d文字 / エラー表示: %s / URL: %s" % (e[0], e[4], len(t2), len(v2), err2, e[2]))
-            if err2 and page_url:
-                # 発言者一覧を参照元(Referer)にして、もう一度
-                t3, info3 = request(urljoin(CGI, e[2]), referer=page_url)
-                if t3 is not None:
-                    v3 = visible(t3)
-                    rep("  - 参照元を付けて再取得: 表示される文字 %d文字 / エラー表示: %s" % (len(v3), "議会名が登録されていません" in v3))
+            rep("- 会議日まるごと: 表示される文字 %d文字 / エラー表示: %s / 行頭の記号: %s" % (n, err, dict(marks)))
+            if not err:
+                SAMPLE[tag] = n
+    # 発言ごとのリンクで、1発言だけ取れるか(1件)
+    if len(ents) > 1:
+        e = ents[1]
+        n2, h2, err2 = fetch_deep(e[2], "発言No.%s(%s)" % (e[0], e[4]), tag + "_sp")
+        rep("- 発言No.%s の取得: 表示される文字 %s文字 / エラー表示: %s / URL: %s" % (e[0], n2, err2, e[2]))
     return [e[3] for e in ents]
 
 
