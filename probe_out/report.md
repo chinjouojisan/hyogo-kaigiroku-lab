@@ -1,5 +1,5 @@
 # 兵庫県議会 会議録検索システム 調査レポート
-実行: 2026-12-10 05:47 UTC / 本文は保存していません
+実行: 2026-12-10 06:21 UTC / 本文は保存していません
 
 ## 1. robots.txt
 ERROR HTTP Error 404: Not Found: https://www.kensakusystem.jp/robots.txt
@@ -62,6 +62,44 @@ ERROR HTTP Error 404: Not Found: https://www.kensakusystem.jp/robots.txt
   - [発言No.2(議長（浜田知昭）)] 1段目: HTML 605文字 / 表示される文字 53文字 / エラー表示: False / 枠: ['/hyogopref/cgi-bin3/r_TextRefs.exe?rpo2cq1zucjm5gwgk4/R070218A/8140/0//10/1/5089//0/0/0', '/hyogopref/cgi-bin3/GetText3.exe?rpo2cq1zucjm5gwgk4/R070218A/8140/10/1//0/0#hit1']
   - [発言No.2(議長（浜田知昭）)] 2段目: HTML 490文字 / 表示される文字 88文字 / エラー表示: False / 枠: []
 - 発言No.2 の取得: 表示される文字 88文字 / エラー表示: False / URL: /hyogopref/cgi-bin3/r_TextFrame.exe?rpo2cq1zucjm5gwgk4/R070218A/8140/0//10/1/5089//0/0/0
+- 本文の枠のURL(発言1件): https://www.kensakusystem.jp/hyogopref/cgi-bin3/GetText3.exe?rpo2cq1zucjm5gwgk4/R070218A/8140/10/1//0/0
+- AIの読み取りは `//` を `/` に潰してエラーになるため、空の項目を別の文字にしても取れるか試します
+  - 空の項目=%20: 表示される文字 88文字 / 表示: 令和 7年 2月第370回定例会（第1日 2月18日） 議長（浜田知昭）
+
+
+
+
+
+　黙祷。
+
+　　〔全員黙祷〕 / URL: https://www.kensakusystem.jp/hyogopref/cgi-bin3/GetText3.exe?rpo2cq1zucjm5gwgk4/R070218A/8140/10/1/%20/0/0
+  - 空の項目=-: 表示される文字 88文字 / 表示: 令和 7年 2月第370回定例会（第1日 2月18日） 議長（浜田知昭）
+
+
+
+
+
+　黙祷。
+
+　　〔全員黙祷〕 / URL: https://www.kensakusystem.jp/hyogopref/cgi-bin3/GetText3.exe?rpo2cq1zucjm5gwgk4/R070218A/8140/10/1/-/0/0
+  - 空の項目=0: 表示される文字 88文字 / 表示: 令和 7年 2月第370回定例会（第1日 2月18日） 議長（浜田知昭）
+
+
+
+
+
+　黙祷。
+
+　　〔全員黙祷〕 / URL: https://www.kensakusystem.jp/hyogopref/cgi-bin3/GetText3.exe?rpo2cq1zucjm5gwgk4/R070218A/8140/10/1/0/0/0
+  - 空の項目=x: 表示される文字 88文字 / 表示: 令和 7年 2月第370回定例会（第1日 2月18日） 議長（浜田知昭）
+
+
+
+
+
+　黙祷。
+
+　　〔全員黙祷〕 / URL: https://www.kensakusystem.jp/hyogopref/cgi-bin3/GetText3.exe?rpo2cq1zucjm5gwgk4/R070218A/8140/10/1/x/0/0
 
 ### 会議日の取得テスト: R070225A (honkaigi2)
 - ResultFrame: {'url': 'https://www.kensakusystem.jp/hyogopref/cgi-bin3/ResultFrame.exe?Code=rpo2cq1zucjm5gwgk4&fileName=R070225A&startPos=-1', 'status': 200, 'final_url': 'https://www.kensakusystem.jp/hyogopref/cgi-bin3/ResultFrame.exe?Code=rpo2cq1zucjm5gwgk4&fileName=R070225A&startPos=-1', 'content_type': 'text/html; charset=shift-jis', 'set_cookie': True, 'encoding': 'cp932', 'bytes': 601}
@@ -122,4 +160,4 @@ ERROR HTTP Error 404: Not Found: https://www.kensakusystem.jp/robots.txt
 - 2回目のCodeで会議日を開く: {'url': 'https://www.kensakusystem.jp/hyogopref/cgi-bin3/ResultFrame.exe?Code=rpo2cq1zucjm5gwgk4&fileName=R070218A&startPos=-1', 'status': 200, 'final_url': 'https://www.kensakusystem.jp/hyogopref/cgi-bin3/ResultFrame.exe?Code=rpo2cq1zucjm5gwgk4&fileName=R070218A&startPos=-1', 'content_type': 'text/html; charset=shift-jis', 'set_cookie': True, 'encoding': 'cp932', 'bytes': 601} / フレームあり: True
 - 発言位置 startPos=11356 で開く: {'url': 'https://www.kensakusystem.jp/hyogopref/cgi-bin3/ResultFrame.exe?Code=rpo2cq1zucjm5gwgk4&fileName=R070218A&startPos=11356', 'status': 200, 'final_url': 'https://www.kensakusystem.jp/hyogopref/cgi-bin3/ResultFrame.exe?Code=rpo2cq1zucjm5gwgk4&fileName=R070218A&startPos=11356', 'content_type': 'text/html; charset=shift-jis', 'set_cookie': True, 'encoding': 'cp932', 'bytes': 610} / フレームのURL: ['/hyogopref/cgi-bin3/r_Speakers.exe?rpo2cq1zucjm5gwgk4/R070218A/11356/0//10/1/1073741823:255/5089/1//0/0/0', '/hyogopref/cgi-bin3/r_TextFrame.exe?rpo2cq1zucjm5gwgk4/R070218A/11356/0//10/1/5089//0/0/0']
 
-取得回数: 56 / 完了
+取得回数: 60 / 完了
