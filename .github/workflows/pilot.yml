@@ -10,9 +10,9 @@ on:
         required: true
         default: "令和 7年"
       session:
-        description: "会議の名前の一部(例: 第370回定例会)"
+        description: "会議の名前の一部。カンマ区切りで複数(例: 第370回定例会,総務常任委員会)"
         required: true
-        default: "第370回定例会"
+        default: "第370回定例会,総務常任委員会"
       max_days:
         description: "取得する会議日の上限"
         required: true
