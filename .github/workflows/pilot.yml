@@ -1,0 +1,52 @@
+name: pilot
+# 兵庫県議会 試作: 定例会1回ぶんの「発言の索引」を作る(本文は保存しない)。
+# 結果は pilot_out/ にコミットされ、画面の下の「Summary」にレポートが表示される。
+# 手動で動かす: Actions → pilot → Run workflow
+on:
+  workflow_dispatch:
+    inputs:
+      year:
+        description: "年の表記(例: 令和 7年)"
+        required: true
+        default: "令和 7年"
+      session:
+        description: "会議の名前の一部(例: 第370回定例会)"
+        required: true
+        default: "第370回定例会"
+      max_days:
+        description: "取得する会議日の上限"
+        required: true
+        default: "20"
+permissions:
+  contents: write
+concurrency:
+  group: hyogo-data
+  cancel-in-progress: false
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: run pilot
+        env:
+          YEAR: ${{ inputs.year }}
+          SESSION: ${{ inputs.session }}
+          MAXDAYS: ${{ inputs.max_days }}
+        run: python hyogo_pilot.py --year "$YEAR" --session "$SESSION" --max-days "$MAXDAYS"
+      - name: show report
+        if: always()
+        run: |
+          if [ -f pilot_out/pilot_report.md ]; then cat pilot_out/pilot_report.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: commit result
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add pilot_out
+          git commit -m "pilot: result" || echo "no changes"
+          git pull --rebase --autostash || true
+          git push || true
