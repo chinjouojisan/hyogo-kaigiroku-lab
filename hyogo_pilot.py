@@ -1,7 +1,7 @@
 # 兵庫県議会 試作: 定例会1回ぶんの「発言の索引」を作る(本文は保存しない)
 # 使い方: python hyogo_pilot.py --year "令和 7年" --session "第370回定例会,総務常任委員会" [--max-days 20]  (--session はカンマ区切りで複数)
 # 作るもの(pilot_out/<年>_<会議>/ の中):
-#   speeches.csv  発言ごとの索引(日・No・ページ・位置・発言者・氏名・役割・議題・議題の手がかり・文字数)。原本のリンクは、日(fileName)と位置(startPos)から組み立てる(規則は report に記載)
+#   speeches.csv  発言ごとの索引(日・No・ページ・位置・発言者・氏名・役割・議題・文字数)。原本のリンクは、日(fileName)と位置(startPos)から組み立てる(規則は report に記載)
 #   members.csv   発言者ごとの発言回数と文字数(議長・副議長・委員長・副委員長は is_chair=1。集計では除く)
 #   terms.csv     語索引(語・出る発言の数・出る発言のID)
 #   report.md     件数・確認結果(発言一覧と本文の突き合わせ、リンクの形の確認)
@@ -140,27 +140,20 @@ def strip_label(t):
 
 
 def segment(text):
-    """本文を、行頭の ○ で発言に区切る。見出し(◎)は議題として持ち回る。
-    議題の手がかり(hint)は、◎ のあとの最初の発言(多くは議長の「日程第○、…を議題とします」)の冒頭60字。"""
-    speeches, agenda, cur, hid = [], "", None, 0
-    first_of = {}
+    """本文を、行頭の ○ で発言に区切る。見出し(◎)は議題として持ち回る。"""
+    speeches, agenda, cur = [], "", None
     for line in text.split("\n"):
         s_ = line.strip()
         if s_.startswith("◎"):
             agenda = re.sub(r"\s+", "", s_[1:])[:80]
-            hid += 1
             cur = None
             continue
         if s_.startswith("○"):
-            cur = {"agenda": agenda, "hid": hid, "text": s_[1:]}
+            cur = {"agenda": agenda, "text": s_[1:]}
             speeches.append(cur)
-            first_of.setdefault(hid, cur)
             continue
         if cur is not None and s_:
             cur["text"] += "\n" + s_
-    hints = {h: re.sub(r"\s+", "", strip_label(c["text"]))[:60] for h, c in first_of.items()}
-    for c in speeches:
-        c["hint"] = hints.get(c["hid"], "") if c["hid"] else ""
     return speeches
 
 
@@ -216,23 +209,24 @@ def run_session(session, sess_idx):
         rep("- 発言一覧 %d件 / 本文の○ %d件 / 本文 %d文字" % (len(entries), len(sps), len(text)))
         if len(entries) != len(sps):
             rep("- 注意: 件数が一致しません。少ないほうに合わせて対応づけます")
-        dept, item = "", ""
+        dept, item, seen_head = "", "", False
         for i in range(min(len(entries), len(sps))):
             no, page, pos, label = entries[i]
             name, role = split_speaker(label)
             lab = htmllib.unescape(label).strip()
             if role == "見出し":
+                seen_head = True
                 if lab.endswith("関係"):
-                    dept = lab
+                    dept, item = lab, ""
                 else:
                     item = lab
             body = strip_label(sps[i]["text"])
-            agenda = sps[i]["agenda"] or " / ".join(x for x in (dept, item) if x)
+            agenda = (" / ".join(x for x in (dept, item) if x) if seen_head else "") or sps[i]["agenda"]
             sid = "%s-%s" % (fn, no)
             rows.append({
                 "id": sid, "day": fn, "day_label": dlabel, "no": no, "page": page, "pos": pos,
                 "speaker_label": lab, "name": name, "role": role,
-                "agenda": agenda, "agenda_hint": sps[i].get("hint", ""),
+                "agenda": agenda,
                 "chars": len(re.sub(r"\s+", "", body)),
             })
             toks_by_speech[sid] = collections.Counter(tokens(body))
@@ -252,7 +246,7 @@ def run_session(session, sess_idx):
         rep("発言が1件も作れませんでした")
         return
 
-    cols = ["id", "day", "day_label", "no", "page", "pos", "speaker_label", "name", "role", "agenda", "agenda_hint", "chars"]
+    cols = ["id", "day", "day_label", "no", "page", "pos", "speaker_label", "name", "role", "agenda", "chars"]
     with open(out / "speeches.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=cols)
         w.writeheader()
@@ -296,7 +290,6 @@ def run_session(session, sess_idx):
     rep("- ファイルの大きさ(バイト): %s" % sizes)
     rep("- 役割別の発言数(上位15): %s" % dict(collections.Counter(r["role"] for r in rows).most_common(15)))
     rep("- 議題が空の発言: %d件 / 議題の種類: %d" % (sum(1 for r in rows if not r["agenda"]), len(set(r["agenda"] for r in rows))))
-    rep("- 議題の手がかり(例・先頭の5種類): %s" % list(dict.fromkeys(r["agenda_hint"] for r in rows if r["agenda_hint"]))[:5])
     rep("- 氏名が空の発言: %d件(部長・課長など、氏名が呼び名に入らないもの)" % sum(1 for r in rows if not r["name"]))
 
 
