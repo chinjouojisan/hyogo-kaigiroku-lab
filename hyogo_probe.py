@@ -83,6 +83,7 @@ def request(url, data=None, referer=INDEX):
             info["status"] = r.status
             info["final_url"] = r.geturl()
             info["content_type"] = r.headers.get("Content-Type", "")
+            info["set_cookie"] = bool(r.headers.get("Set-Cookie"))
     except Exception as e:
         ERRORS_IN_ROW += 1
         rep("ERROR %s: %s" % (e, url))
@@ -160,7 +161,7 @@ def visible(t):
     return htmllib.unescape(re.sub(r"<[^>]+>", "", t))
 
 
-def probe_text(fn, tag, srcs, page):
+def probe_text(fn, tag, srcs, page, page_url=None):
     """兵庫県の形: 発言者一覧に「No・ページ・発言者・発言ごとのリンク」があり、本文は r_TextFrame で取る。本文は保存しない。"""
     ents = re.findall(r'No\.(\d+)</font></td><td></td>\s*<td nowrap>\s*(?:<A HREF="r_PageFrame[^>]*><font class="TEXT5">(P\.\d+)</font></A>)?\s*</td>\s*<td nowrap>\s*<A HREF="([^"]*?/(\d+)/0//10/1/\d+//0/0/0)"[^>]*><font class="TEXT5">([^<]*)<', page)
     rep("- 発言一覧の行: %d件" % len(ents))
@@ -176,8 +177,11 @@ def probe_text(fn, tag, srcs, page):
         if tx is not None:
             v = visible(tx)
             marks = Counter(re.findall(r"^\s*([○◎◆●◇△▲□■])", v, re.M))
-            rep("- 本文フレーム: HTML %d文字 / 表示される文字 %d文字 / 行頭の記号: %s / 先頭行: %r" % (
-                len(tx), len(v), dict(marks), (v.strip().split("\n")[0] if v.strip() else "")[:60]))
+            err = "議会名が登録されていません" in v
+            rep("- 本文フレーム: HTML %d文字 / 表示される文字 %d文字 / エラー表示(議会名が登録されていません): %s / 行頭の記号: %s / 先頭行: %r" % (
+                len(tx), len(v), err, dict(marks), ("" if err else (v.strip().split("\n")[0] if v.strip() else ""))[:60]))
+            if err:
+                rep("- 注意: 本文フレームが、エラーの表示になっています。取り方の見直しが必要です")
             SAMPLE[tag] = len(v)
     # 発言ごとのリンクで、1発言だけ取れるか(2件)
     picks = [ents[1]] if len(ents) > 1 else []
@@ -186,7 +190,15 @@ def probe_text(fn, tag, srcs, page):
     for e in picks:
         t2, info2 = request(urljoin(CGI, e[2]))
         if t2 is not None:
-            rep("- 発言No.%s(%s) のリンク: HTML %d文字 / 表示される文字 %d文字 / URL: %s" % (e[0], e[4], len(t2), len(visible(t2)), e[2]))
+            v2 = visible(t2)
+            err2 = "議会名が登録されていません" in v2
+            rep("- 発言No.%s(%s) のリンク: HTML %d文字 / 表示される文字 %d文字 / エラー表示: %s / URL: %s" % (e[0], e[4], len(t2), len(v2), err2, e[2]))
+            if err2 and page_url:
+                # 発言者一覧を参照元(Referer)にして、もう一度
+                t3, info3 = request(urljoin(CGI, e[2]), referer=page_url)
+                if t3 is not None:
+                    v3 = visible(t3)
+                    rep("  - 参照元を付けて再取得: 表示される文字 %d文字 / エラー表示: %s" % (len(v3), "議会名が登録されていません" in v3))
     return [e[3] for e in ents]
 
 
@@ -213,7 +225,7 @@ def probe_day(fn, tag):
     pos = re.findall(r"""name=["']?downloadPos["']?\s+value=["']?(\d+)["']?""", page, re.I)
     rep("- 発言位置(downloadPos)の数: %d" % len(pos))
     if not pos:
-        return probe_text(fn, tag, srcs, page)
+        return probe_text(fn, tag, srcs, page, urljoin(CGI, sp))
 
     def post(chunk):
         return request(CGI + "GetPerson.exe", data=[("Code", CODE), ("fileName", fn)] + [("downloadPos", p) for p in chunk])
