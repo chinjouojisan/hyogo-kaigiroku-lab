@@ -67,40 +67,31 @@ def main():
     rep("- 試すURL(空の項目を - にしたもの): " + u_dash)
     rep("- 試すURL(空の項目のまま): " + u_dbl)
     rep("")
+    base, q = u_dash.split("?", 1)
+    q_enc = q.replace("/", "%2F")
     cases = [
-        ("A 基準: 参照元あり・UA=識別用", dict(url=u_dash, referer=INDEX)),
-        ("B 参照元なし・UA=識別用", dict(url=u_dash)),
-        ("C 参照元なし・UA=ブラウザ風", dict(url=u_dash, ua=UA_BROWSER)),
-        ("D 参照元あり・UA=ブラウザ風", dict(url=u_dash, ua=UA_BROWSER, referer=INDEX)),
-        ("E 参照元なし・UA=識別用・空の項目のまま(//)", dict(url=u_dbl)),
-        ("F 参照元なし・UA=ブラウザ風・Accept付き", dict(url=u_dash, ua=UA_BROWSER, extra={"Accept": "text/html,application/xhtml+xml", "Accept-Language": "ja"})),
+        ("A 基準(そのままの形)", dict(url=u_dash)),
+        ("E 空の項目のまま(//)", dict(url=u_dbl)),
+        ("H スラッシュを %2F にした形", dict(url=base + "?" + q_enc)),
+        ("I スラッシュを %2F にして、末尾に = を付けた形", dict(url=base + "?" + q_enc + "=")),
+        ("J そのままの形の末尾に = を付けた形", dict(url=u_dash + "=")),
+        ("K 項目名つきの形(Code=…&fileName=…&startPos=…)", dict(url=base + "?Code=%s&fileName=%s&startPos=%s" % (CODE, day, pos))),
     ]
     results = {}
     for name, kw in cases:
         t, msg = get(**kw)
         results[name[0]] = (t is not None) and (ERR not in visible(t)) and (ERR2 not in visible(t))
         rep("- %s: %s" % (name, msg))
-    # G: 画面を先に開いて Cookie を受け取ってから、参照元なしで取る
-    jar = http.cookiejar.CookieJar()
-    op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
-    get(INDEX, opener=op)
-    get(SEE % CODE, opener=op, referer=INDEX)
-    rep("- Cookie の名前(値は記録しない): %s" % [c.name for c in jar])
-    t, msg = get(u_dash, opener=op)
-    results["G"] = (t is not None) and (ERR not in visible(t)) and (ERR2 not in visible(t))
-    rep("- G 画面を開いて Cookie を持った状態・参照元なし: %s" % msg)
     rep("")
     rep("## 読み方")
-    if results.get("A") and not results.get("B"):
-        rep("- 参照元(Referer)が無いと失敗します。AIの読み取りでは参照元を付けられないため、発言のURLを直接AIに読ませる方式は難しいと考えられます。")
-    elif results.get("B") and not results.get("C"):
-        rep("- UAの違いで結果が変わります(識別用UAは通り、ブラウザ風は通らない)。")
-    elif results.get("B") and results.get("C") and results.get("F"):
-        rep("- 参照元・UAが無くても通ります。AIの読み取り側の別の事情(URLの書き換えなど)で失敗している可能性があります。")
-    elif not results.get("A"):
-        rep("- 基準(A)が失敗しました。時間をおいて再実行してください。")
+    if results.get("A") and not results.get("H") and not results.get("I"):
+        rep("- 県のシステムは、スラッシュが %2F に変えられた形を受け付けません。URLを組み立て直す(クエリとして再構成する)読み取りの道具は、この形を作ってしまい、失敗します。これが、Claude側の失敗の原因である可能性が高いです。")
+    elif results.get("H") or results.get("I"):
+        rep("- %2F の形でも通ります。Claude側の失敗は、別の原因です(別の書き換えなど)。")
     else:
-        rep("- 条件によって結果が割れています。上の各行を見て判断します。")
+        rep("- 基準(A)が失敗しました。時間をおいて再実行してください。")
+    if results.get("K"):
+        rep("- 項目名つきの形(K)で通ります。この形なら、読み取りの道具を通る可能性があります。")
     rep("結果(通ったか): %s" % results)
 
 
