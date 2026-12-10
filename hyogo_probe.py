@@ -35,6 +35,7 @@ REPORT = []
 REQUESTS = 0
 ERRORS_IN_ROW = 0
 SAMPLE = {}
+VARIANT_DONE = []
 CGI = BASE + "cgi-bin3/"
 CODE = ""
 
@@ -167,6 +168,7 @@ def fetch_deep(url, label, tag, max_depth=3):
     cur = url
     last = None
     for depth in range(max_depth):
+        fetch_deep.last_url = cur
         t, info = request(urljoin(CGI, cur))
         if t is None:
             return None, None, False
@@ -212,6 +214,21 @@ def probe_text(fn, tag, srcs, page, page_url=None):
         e = ents[1]
         n2, h2, err2 = fetch_deep(e[2], "発言No.%s(%s)" % (e[0], e[4]), tag + "_sp")
         rep("- 発言No.%s の取得: 表示される文字 %s文字 / エラー表示: %s / URL: %s" % (e[0], n2, err2, e[2]))
+        if not VARIANT_DONE and getattr(fetch_deep, "last_url", None):
+            VARIANT_DONE.append(1)
+            u = urljoin(CGI, fetch_deep.last_url)
+            rep("- 本文の枠のURL(発言1件): %s" % u)
+            if "?" in u and "//" in u.split("?", 1)[1]:
+                base, q = u.split("?", 1)
+                rep("- AIの読み取りは `//` を `/` に潰してエラーになるため、空の項目を別の文字にしても取れるか試します")
+                for lab, sub in (("%20", "/%20/"), ("-", "/-/"), ("0", "/0/"), ("x", "/x/")):
+                    u2 = base + "?" + q.replace("//", sub)
+                    t5, _ = request(u2)
+                    if t5 is None:
+                        rep("  - 空の項目=%s: 取得失敗" % lab)
+                        continue
+                    v5 = visible(t5)
+                    rep("  - 空の項目=%s: 表示される文字 %d文字%s / URL: %s" % (lab, len(v5), (" / 表示: " + v5.strip()[:80]) if len(v5) < 120 else "", u2))
     return [e[3] for e in ents]
 
 
