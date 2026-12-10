@@ -1,5 +1,5 @@
 # 兵庫県議会 会議録検索システム 調査レポート
-実行: 2026-12-10 05:22 UTC / 本文は保存していません
+実行: 2026-12-10 05:47 UTC / 本文は保存していません
 
 ## 1. robots.txt
 ERROR HTTP Error 404: Not Found: https://www.kensakusystem.jp/robots.txt
@@ -57,11 +57,11 @@ ERROR HTTP Error 404: Not Found: https://www.kensakusystem.jp/robots.txt
 - 発言者の呼び名(先頭の語・件数、上位25): [('議長', 14), ('知事', 1)]
 - 最初の5件(No・ページ・位置・呼び名): [('1', 'P.5', '7669', '議長（浜田知昭）'), ('2', '', '8140', '議長（浜田知昭）'), ('3', '', '8188', '議長（浜田知昭）'), ('4', 'P.6', '11356', '議長（浜田知昭）'), ('5', '', '11474', '議長（浜田知昭）')]
   - [会議日まるごと] 1段目: HTML 601文字 / 表示される文字 53文字 / エラー表示: False / 枠: ['/hyogopref/cgi-bin3/r_TextRefs.exe?rpo2cq1zucjm5gwgk4/R070218A/-1/0//10/1/5089//0/0/0', '/hyogopref/cgi-bin3/GetText3.exe?rpo2cq1zucjm5gwgk4/R070218A/-1/10/1//0/0#hit1']
-  - [会議日まるごと] 2段目: HTML 3592文字 / 表示される文字 238文字 / エラー表示: False / 枠: []
-- 会議日まるごと: 表示される文字 238文字 / エラー表示: False / 行頭の記号: {}
+  - [会議日まるごと] 2段目: HTML 21904文字 / 表示される文字 20258文字 / エラー表示: False / 枠: []
+- 会議日まるごと: 表示される文字 20258文字 / エラー表示: False / 行頭の記号: {'◎': 6, '○': 15} / 「○」の総数: 15 / HTMLの <A NAME 数: 0
   - [発言No.2(議長（浜田知昭）)] 1段目: HTML 605文字 / 表示される文字 53文字 / エラー表示: False / 枠: ['/hyogopref/cgi-bin3/r_TextRefs.exe?rpo2cq1zucjm5gwgk4/R070218A/8140/0//10/1/5089//0/0/0', '/hyogopref/cgi-bin3/GetText3.exe?rpo2cq1zucjm5gwgk4/R070218A/8140/10/1//0/0#hit1']
-  - [発言No.2(議長（浜田知昭）)] 2段目: HTML 3659文字 / 表示される文字 249文字 / エラー表示: False / 枠: []
-- 発言No.2 の取得: 表示される文字 249文字 / エラー表示: False / URL: /hyogopref/cgi-bin3/r_TextFrame.exe?rpo2cq1zucjm5gwgk4/R070218A/8140/0//10/1/5089//0/0/0
+  - [発言No.2(議長（浜田知昭）)] 2段目: HTML 490文字 / 表示される文字 88文字 / エラー表示: False / 枠: []
+- 発言No.2 の取得: 表示される文字 88文字 / エラー表示: False / URL: /hyogopref/cgi-bin3/r_TextFrame.exe?rpo2cq1zucjm5gwgk4/R070218A/8140/0//10/1/5089//0/0/0
 
 ### 会議日の取得テスト: R070225A (honkaigi2)
 - ResultFrame: {'url': 'https://www.kensakusystem.jp/hyogopref/cgi-bin3/ResultFrame.exe?Code=rpo2cq1zucjm5gwgk4&fileName=R070225A&startPos=-1', 'status': 200, 'final_url': 'https://www.kensakusystem.jp/hyogopref/cgi-bin3/ResultFrame.exe?Code=rpo2cq1zucjm5gwgk4&fileName=R070225A&startPos=-1', 'content_type': 'text/html; charset=shift-jis', 'set_cookie': True, 'encoding': 'cp932', 'bytes': 601}
@@ -72,11 +72,11 @@ ERROR HTTP Error 404: Not Found: https://www.kensakusystem.jp/robots.txt
 - 発言者の呼び名(先頭の語・件数、上位25): [('議長', 98), ('知事', 33), ('上野英一議員', 23), ('門隆志議員', 12), ('越田浩矢議員', 8), ('副知事', 6), ('北野実議員', 3), ('防災監', 3), ('教育長', 2), ('警察本部長', 1), ('県民生活部長', 1)]
 - 最初の5件(No・ページ・位置・呼び名): [('1', 'P.21', '7528', '議長（浜田知昭）'), ('2', '', '7655', '議長（浜田知昭）'), ('3', '', '8489', '議長（浜田知昭）'), ('4', '', '8663', '北野実議員'), ('5', 'P.27', '29905', '議長（浜田知昭）')]
   - [会議日まるごと] 1段目: HTML 601文字 / 表示される文字 53文字 / エラー表示: False / 枠: ['/hyogopref/cgi-bin3/r_TextRefs.exe?rpo2cq1zucjm5gwgk4/R070225A/-1/0//10/1/5094//0/0/0', '/hyogopref/cgi-bin3/GetText3.exe?rpo2cq1zucjm5gwgk4/R070225A/-1/10/1//0/0#hit1']
-  - [会議日まるごと] 2段目: HTML 3592文字 / 表示される文字 238文字 / エラー表示: False / 枠: []
-- 会議日まるごと: 表示される文字 238文字 / エラー表示: False / 行頭の記号: {}
+  - [会議日まるごと] 2段目: HTML 89781文字 / 表示される文字 85843文字 / エラー表示: False / 枠: []
+- 会議日まるごと: 表示される文字 85843文字 / エラー表示: False / 行頭の記号: {'○': 190, '◎': 1} / 「○」の総数: 190 / HTMLの <A NAME 数: 0
   - [発言No.2(議長（浜田知昭）)] 1段目: HTML 605文字 / 表示される文字 53文字 / エラー表示: False / 枠: ['/hyogopref/cgi-bin3/r_TextRefs.exe?rpo2cq1zucjm5gwgk4/R070225A/7655/0//10/1/5094//0/0/0', '/hyogopref/cgi-bin3/GetText3.exe?rpo2cq1zucjm5gwgk4/R070225A/7655/10/1//0/0#hit1']
-  - [発言No.2(議長（浜田知昭）)] 2段目: HTML 3659文字 / 表示される文字 249文字 / エラー表示: False / 枠: []
-- 発言No.2 の取得: 表示される文字 249文字 / エラー表示: False / URL: /hyogopref/cgi-bin3/r_TextFrame.exe?rpo2cq1zucjm5gwgk4/R070225A/7655/0//10/1/5094//0/0/0
+  - [発言No.2(議長（浜田知昭）)] 2段目: HTML 999文字 / 表示される文字 545文字 / エラー表示: False / 枠: []
+- 発言No.2 の取得: 表示される文字 545文字 / エラー表示: False / URL: /hyogopref/cgi-bin3/r_TextFrame.exe?rpo2cq1zucjm5gwgk4/R070225A/7655/0//10/1/5094//0/0/0
 
 ### 会議日の取得テスト: R070116B03 (iinkai)
 - ResultFrame: {'url': 'https://www.kensakusystem.jp/hyogopref/cgi-bin3/ResultFrame.exe?Code=rpo2cq1zucjm5gwgk4&fileName=R070116B03&startPos=-1', 'status': 200, 'final_url': 'https://www.kensakusystem.jp/hyogopref/cgi-bin3/ResultFrame.exe?Code=rpo2cq1zucjm5gwgk4&fileName=R070116B03&startPos=-1', 'content_type': 'text/html; charset=shift-jis', 'set_cookie': True, 'encoding': 'cp932', 'bytes': 599}
@@ -87,11 +87,11 @@ ERROR HTTP Error 404: Not Found: https://www.kensakusystem.jp/robots.txt
 - 発言者の呼び名(先頭の語・件数、上位25): [('庄本えつこ委員', 6), ('山本敏信委員', 5), ('ＳＤＧｓ推進課長', 5), ('万博推進課長', 5), ('１諸報告', 3), ('門隆志委員', 3), ('フィールドパビリオン推進課長', 3), ('越田浩矢委員', 3), ('委員長', 2), ('大矢卓志委員', 2), ('中田英一委員', 2), ('部外局関係', 1), ('総務部、財務部、危機管理部関係', 1), ('市町振興課長', 1), ('企画部、県民生活部関係', 1), ('２閉会中の継続調査事件', 1), ('万博推進局長', 1), ('企画部次長', 1)]
 - 最初の5件(No・ページ・位置・呼び名): [('1', '', '4072', '部外局関係'), ('2', '', '4090', '１諸報告'), ('3', '', '4344', '総務部、財務部、危機管理部関係'), ('4', '', '4382', '１諸報告'), ('5', '', '4674', '山本敏信委員')]
   - [会議日まるごと] 1段目: HTML 598文字 / 表示される文字 46文字 / エラー表示: False / 枠: ['/hyogopref/cgi-bin3/r_TextRefs.exe?rpo2cq1zucjm5gwgk4/R070116B03/-1/0//10/1/5072//0/0/0', '/hyogopref/cgi-bin3/GetText3.exe?rpo2cq1zucjm5gwgk4/R070116B03/-1/10/1//0/0#hit1']
-  - [会議日まるごと] 2段目: HTML 3591文字 / 表示される文字 231文字 / エラー表示: False / 枠: []
-- 会議日まるごと: 表示される文字 231文字 / エラー表示: False / 行頭の記号: {}
+  - [会議日まるごと] 2段目: HTML 21376文字 / 表示される文字 19926文字 / エラー表示: False / 枠: []
+- 会議日まるごと: 表示される文字 19926文字 / エラー表示: False / 行頭の記号: {'○': 46} / 「○」の総数: 46 / HTMLの <A NAME 数: 0
   - [発言No.2(１諸報告)] 1段目: HTML 602文字 / 表示される文字 46文字 / エラー表示: False / 枠: ['/hyogopref/cgi-bin3/r_TextRefs.exe?rpo2cq1zucjm5gwgk4/R070116B03/4090/0//10/1/5072//0/0/0', '/hyogopref/cgi-bin3/GetText3.exe?rpo2cq1zucjm5gwgk4/R070116B03/4090/10/1//0/0#hit1']
-  - [発言No.2(１諸報告)] 2段目: HTML 3654文字 / 表示される文字 238文字 / エラー表示: False / 枠: []
-- 発言No.2 の取得: 表示される文字 238文字 / エラー表示: False / URL: /hyogopref/cgi-bin3/r_TextFrame.exe?rpo2cq1zucjm5gwgk4/R070116B03/4090/0//10/1/5072//0/0/0
+  - [発言No.2(１諸報告)] 2段目: HTML 624文字 / 表示される文字 202文字 / エラー表示: False / 枠: []
+- 発言No.2 の取得: 表示される文字 202文字 / エラー表示: False / URL: /hyogopref/cgi-bin3/r_TextFrame.exe?rpo2cq1zucjm5gwgk4/R070116B03/4090/0//10/1/5072//0/0/0
 
 ### 会議日の取得テスト: R070115B12 (unei)
 - ResultFrame: {'url': 'https://www.kensakusystem.jp/hyogopref/cgi-bin3/ResultFrame.exe?Code=rpo2cq1zucjm5gwgk4&fileName=R070115B12&startPos=-1', 'status': 200, 'final_url': 'https://www.kensakusystem.jp/hyogopref/cgi-bin3/ResultFrame.exe?Code=rpo2cq1zucjm5gwgk4&fileName=R070115B12&startPos=-1', 'content_type': 'text/html; charset=shift-jis', 'set_cookie': True, 'encoding': 'cp932', 'bytes': 599}
@@ -102,15 +102,15 @@ ERROR HTTP Error 404: Not Found: https://www.kensakusystem.jp/robots.txt
 - 発言者の呼び名(先頭の語・件数、上位25): [('門隆志委員', 4), ('内藤兵衛委員長', 3), ('内藤兵衛委員長発言の概要', 2), ('１諸報告', 1), ('２２月定例県議会について', 1), ('３予算特別委員会委員の会派別配分について', 1), ('４その他', 1), ('浜田知昭議長発言の概要', 1), ('浜田知昭議長', 1)]
 - 最初の5件(No・ページ・位置・呼び名): [('1', '', '1652', '１諸報告'), ('2', '', '1744', '２２月定例県議会について'), ('3', '', '2198', '３予算特別委員会委員の会派別配分について'), ('4', '', '2342', '内藤兵衛委員長発言の概要'), ('5', '', '2934', '４その他')]
   - [会議日まるごと] 1段目: HTML 598文字 / 表示される文字 46文字 / エラー表示: False / 枠: ['/hyogopref/cgi-bin3/r_TextRefs.exe?rpo2cq1zucjm5gwgk4/R070115B12/-1/0//10/1/5071//0/0/0', '/hyogopref/cgi-bin3/GetText3.exe?rpo2cq1zucjm5gwgk4/R070115B12/-1/10/1//0/0#hit1']
-  - [会議日まるごと] 2段目: HTML 3591文字 / 表示される文字 231文字 / エラー表示: False / 枠: []
-- 会議日まるごと: 表示される文字 231文字 / エラー表示: False / 行頭の記号: {}
+  - [会議日まるごと] 2段目: HTML 4926文字 / 表示される文字 4200文字 / エラー表示: False / 枠: []
+- 会議日まるごと: 表示される文字 4200文字 / エラー表示: False / 行頭の記号: {'◎': 1, '○': 15} / 「○」の総数: 15 / HTMLの <A NAME 数: 0
   - [発言No.2(２２月定例県議会について)] 1段目: HTML 602文字 / 表示される文字 46文字 / エラー表示: False / 枠: ['/hyogopref/cgi-bin3/r_TextRefs.exe?rpo2cq1zucjm5gwgk4/R070115B12/1744/0//10/1/5071//0/0/0', '/hyogopref/cgi-bin3/GetText3.exe?rpo2cq1zucjm5gwgk4/R070115B12/1744/10/1//0/0#hit1']
-  - [発言No.2(２２月定例県議会について)] 2段目: HTML 3662文字 / 表示される文字 246文字 / エラー表示: False / 枠: []
-- 発言No.2 の取得: 表示される文字 246文字 / エラー表示: False / URL: /hyogopref/cgi-bin3/r_TextFrame.exe?rpo2cq1zucjm5gwgk4/R070115B12/1744/0//10/1/5071//0/0/0
+  - [発言No.2(２２月定例県議会について)] 2段目: HTML 710文字 / 表示される文字 296文字 / エラー表示: False / 枠: []
+- 発言No.2 の取得: 表示される文字 296文字 / エラー表示: False / URL: /hyogopref/cgi-bin3/r_TextFrame.exe?rpo2cq1zucjm5gwgk4/R070115B12/1744/0//10/1/5071//0/0/0
 
 ### 量の粗い概算(サンプルは少数。本会議と委員会の平均を日数にかけただけ)
-- 取得できたサンプルの文字数: {'honkaigi1': 238, 'honkaigi2': 238, 'iinkai': 231, 'unei': 231}
-- 令和 7年 1年ぶんの本文の概算: 約 0.0 MB (UTF-8だと日本語は約3倍のバイト数: 約 0.1 MB)
+- 取得できたサンプルの文字数: {'honkaigi1': 20258, 'honkaigi2': 85843, 'iinkai': 19926, 'unei': 4200}
+- 令和 7年 1年ぶんの本文の概算: 約 3.6 MB (UTF-8だと日本語は約3倍のバイト数: 約 10.8 MB)
 
 ### 書類(請願)の取得テスト: ('R08020058SEIG.html', '令和 8年 2月請願第58号')
 - {'url': 'https://www.kensakusystem.jp/hyogopref/cgi-bin3/ResultFrame.exe?Code=rpo2cq1zucjm5gwgk4&fileName=R08020058SEIG.html', 'status': 200, 'final_url': 'https://www.kensakusystem.jp/hyogopref/cgi-bin3/ResultFrame.exe?Code=rpo2cq1zucjm5gwgk4&fileName=R08020058SEIG.html', 'content_type': 'text/html; charset=shift-jis', 'set_cookie': True, 'encoding': 'utf-8', 'bytes': 555}
