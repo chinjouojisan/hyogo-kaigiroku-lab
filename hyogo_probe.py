@@ -180,11 +180,12 @@ def fetch_deep(url, label, tag, max_depth=3):
         last = (len(v), t, err)
         if err or not frames:
             return last
-        cur = max(frames, key=len) if len(frames) > 1 else frames[0]
-        # 本文らしい枠(Text / Body を含む)があればそれを優先
-        pref = [f for f in frames if re.search(r"(?i)text|body|honbun|contents", f) and "Speakers" not in f]
+        cur = frames[-1]
+        # 本文の枠(GetText)を最優先。次に Text / Body を含む枠(参照一覧の r_TextRefs は除く)
+        pref = [f for f in frames if "GetText" in f] or [f for f in frames if re.search(r"(?i)text|body|honbun|contents", f) and "Speakers" not in f and "TextRefs" not in f]
         if pref:
             cur = pref[0]
+        cur = cur.split("#")[0]
     return last
 
 
@@ -203,7 +204,7 @@ def probe_text(fn, tag, srcs, page, page_url=None):
         if html_ is not None:
             v = visible(html_)
             marks = Counter(re.findall(r"^\s*([○◎◆●◇△▲□■])", v, re.M))
-            rep("- 会議日まるごと: 表示される文字 %d文字 / エラー表示: %s / 行頭の記号: %s" % (n, err, dict(marks)))
+            rep("- 会議日まるごと: 表示される文字 %d文字 / エラー表示: %s / 行頭の記号: %s / 「○」の総数: %d / HTMLの <A NAME 数: %d" % (n, err, dict(marks), v.count("○"), len(re.findall(r"<A\s+NAME", html_, re.I))))
             if not err:
                 SAMPLE[tag] = n
     # 発言ごとのリンクで、1発言だけ取れるか(1件)
